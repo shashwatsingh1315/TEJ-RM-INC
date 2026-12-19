@@ -1,0 +1,16 @@
+.price-check{border:1px solid var(--color-border);background:var(--color-bg);border-radius:var(--radius-lg);color:var(--color-text);font-size:var(--text-body);min-width:0}
+.price-check>summary{cursor:pointer;list-style:none;padding:var(--space-3) var(--space-4);display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);font-size:var(--text-body);font-weight:600}
+.price-check>summary::-webkit-details-marker{display:none}
+.price-check>summary::after{content:'+';font-size:var(--text-title);line-height:1;color:var(--color-action)}
+.price-check[open]>summary{margin:0;border-bottom:1px solid var(--color-border)}
+.price-check[open]>summary::after{content:'−'}
+.price-check small,.price-check p{display:block;color:var(--color-text-muted);font-size:var(--text-body);line-height:1.45;font-weight:400;margin:var(--space-1) 0 0}
+.price-body,.bill-inputs{display:grid;gap:var(--space-4)}.price-body{padding:var(--space-4)}.price-body>*{min-width:0}.price-body label{display:grid;gap:var(--space-1);min-width:0;font-size:var(--text-body);font-weight:600;margin:0}.price-body input,.price-body select{margin:0;min-width:0;font-weight:400}.price-body small{margin:0}.price-body .price-effect{font-weight:600;color:var(--color-action)}.price-body [hidden]{display:none!important}
+[data-bill-summary]:not(:empty){background:white;border:1px solid var(--color-border);padding:var(--space-3) var(--space-3);border-radius:var(--radius-md);font-size:var(--text-body);line-height:1.5}
+[data-bill-summary]:empty{display:none}
+[data-inr]{font-variant-numeric:tabular-nums;text-align:right}
+.price-check p.msp-note{margin:0;background:var(--color-surface-sunken);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md)}
+
+/* Money lost to a low selling price is the one thing in this panel that must not be missed. */
+.price-body .price-effect.is-loss{padding:var(--space-3) var(--space-4);border:1px solid var(--color-danger);border-left-width:6px;border-radius:var(--radius-md);background:var(--color-danger-tint);color:var(--color-danger);line-height:var(--leading-body)}
+.price-effect.is-loss b{font-size:var(--text-title);white-space:nowrap}

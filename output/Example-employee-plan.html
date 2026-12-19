@@ -1,0 +1,1138 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Monthly bonus · Aarav Sharma</title><style>/* Design tokens. Primitives hold raw values; components use only the semantic names.
+   Each hue carries one meaning: teal = your own sales, gold = team sales,
+   indigo = the target, green = met, red = missed. */
+:root{
+  /* primitives: colour */
+  --teal-50:#eaf5f2;--teal-100:#d3ebe5;--teal-200:#aedacf;--teal-300:#73bfae;--teal-600:#0b7565;--teal-700:#0a6154;--teal-800:#084c43;--teal-900:#073a33;--mint-300:#86e3c6;
+  --gold-50:#fdf5e4;--gold-100:#fbeac4;--gold-200:#f1d491;--gold-300:#e6b34e;--gold-700:#855200;--gold-on-dark:#f8cf7f;
+  --indigo-50:#eef0fc;--indigo-200:#bcc3ee;--indigo-700:#343c99;
+  --green-50:#e7f5ec;--green-700:#1a6a3f;
+  --red-50:#fcefed;--red-700:#a2372f;
+  --orange-50:#fdf0e6;--orange-800:#8c3f0e;
+  --gray-0:#fff;--gray-50:#f5f7f7;--gray-100:#edf2f1;--gray-200:#dbe4e3;--gray-500:#748987;--gray-600:#4d6361;--gray-900:#132a2b;
+
+  /* semantic: colour */
+  --color-bg:var(--gray-50);--color-surface:var(--gray-0);--color-surface-sunken:var(--gray-100);
+  --color-border:var(--gray-200);--color-border-control:var(--gray-500);
+  --color-text:var(--gray-900);--color-text-muted:var(--gray-600);--color-on-strong:var(--gray-0);
+  --color-action:var(--teal-700);--color-action-hover:var(--teal-800);--color-action-tint:var(--teal-50);
+  --color-focus:var(--teal-600);
+  --color-hero:var(--teal-900);--color-on-hero:var(--gray-0);--color-on-hero-muted:var(--teal-100);
+  --color-self:var(--teal-700);--color-self-tint:var(--teal-50);--color-self-line:var(--teal-200);--color-self-soft:var(--teal-300);--color-self-on-hero:var(--mint-300);
+  --color-team:var(--gold-700);--color-team-tint:var(--gold-50);--color-team-line:var(--gold-200);--color-team-soft:var(--gold-300);--color-team-on-hero:var(--gold-on-dark);
+  --color-goal:var(--indigo-700);--color-goal-tint:var(--indigo-50);--color-goal-line:var(--indigo-200);
+  --color-success:var(--green-700);--color-success-tint:var(--green-50);
+  --color-danger:var(--red-700);--color-danger-tint:var(--red-50);
+  --color-warning:var(--orange-800);--color-warning-tint:var(--orange-50);
+
+  /* type */
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Roboto,Arial,sans-serif;
+  /* Four sizes only, each at least 25% above the one before. */
+  --text-caption:12px;--text-body:16px;--text-title:20px;--text-display:32px;
+  --weight-regular:400;--weight-semibold:600;--weight-bold:700;
+  --leading-tight:1.25;--leading-body:1.5;--tracking-tight:-.02em;
+
+  /* space, shape, depth, motion */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-pill:999px;
+  --shadow-1:0 1px 2px rgb(19 42 43 / .06);--shadow-2:0 6px 20px rgb(19 42 43 / .14);
+  --target-min:44px;--control-height:40px;
+  --focus-outline:2px solid var(--color-focus);
+  --motion-fast:120ms;--motion-base:200ms;--ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion:reduce){:root{--motion-fast:0ms;--motion-base:0ms}}
+
+:root{--ink:var(--color-text);--muted:var(--color-text-muted);--accent:var(--color-action);--soft:var(--color-action-tint);--line:var(--color-border);--bg:var(--color-bg);--warn:var(--color-warning);--rail:222px;--red:var(--color-danger);font:var(--text-body)/var(--leading-body) var(--font-sans);color:var(--color-text);background:var(--color-bg);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;font-weight:550}button:disabled{opacity:.55;cursor:default}button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:var(--focus-outline);outline-offset:2px}
+svg.ico{width:18px;height:18px;flex-shrink:0;vertical-align:middle}h1,h2,h3,.value,.money{letter-spacing:-.035em;line-height:1.22}small{font-size:var(--text-caption)}h1{font-size:var(--text-title);font-weight:700}h2{font-size:var(--text-title)}h3{font-size:var(--text-body)}label{display:grid;gap:var(--space-2);font-size:var(--text-body);font-weight:550}input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea{background:white;border:1px solid var(--color-border-control);border-radius:var(--radius-md);min-width:0;width:100%;padding:var(--space-3) var(--space-3);font-size:var(--text-body);line-height:1.3;font-weight:450;min-height:41px}select{cursor:pointer;text-overflow:ellipsis}input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--accent)}input[type=range]{width:100%;margin:0;height:25px;cursor:pointer}input[type=checkbox]{height:17px;width:17px;margin:0}input:disabled,select:disabled{background:var(--bg);color:var(--muted)}[hidden]{display:none!important}
+#rail{position:fixed;inset:0 auto 0 0;width:var(--rail);border-right:1px solid var(--line);background:white;display:flex;flex-direction:column;z-index:4;padding:var(--space-5) var(--space-4) var(--space-5);overflow:auto}.brand{display:flex;align-items:center;gap:var(--space-3);font-weight:700;letter-spacing:-.6px;font-size:var(--text-title);line-height:1.14;padding:0 var(--space-2)}.brand svg{width:37px;height:37px}.rail-section,.eyebrow{font-weight:650;font-size:var(--text-caption);letter-spacing:.105em;text-transform:uppercase;color:var(--muted)}.rail-section{margin:var(--space-6) var(--space-3) var(--space-3)}.navlink{border-radius:var(--radius-md);display:flex;gap:var(--space-3);align-items:center;width:100%;padding:var(--space-3) var(--space-3);text-align:left;color:var(--color-text-muted);font-size:var(--text-body);letter-spacing:-.012em;margin-bottom:var(--space-1)}.navlink:hover,.ghost:hover,.sort:hover{background:var(--color-surface-sunken);color:var(--accent)}.navlink.active{background:var(--soft);color:var(--color-action);font-weight:650}.rail-bottom{margin-top:auto;padding-top:var(--space-7)}.local{border-top:1px solid var(--line);padding:var(--space-4) var(--space-3) 0;font-size:var(--text-caption);color:var(--muted)}.dot{background:var(--color-self);height:7px;width:7px;border-radius:50%;display:inline-block;margin-right:var(--space-2)}
+#workspace{margin-left:var(--rail)}#bar{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(var(--space-4),3vw,var(--space-7));gap:var(--space-3)}.bar-name{font-size:var(--text-body);display:flex;align-items:center;gap:var(--space-2);min-width:0}.bar-name b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:26vw}.date{display:flex;align-items:center;gap:var(--space-2);color:var(--muted);white-space:nowrap}#bar input[type=date]{width:145px;font-size:var(--text-body);min-height:35px;padding:var(--space-2) var(--space-2);color:var(--ink)}main{max-width:1470px;margin:auto;padding:var(--space-6) clamp(var(--space-4),3vw,var(--space-7)) 64px}#heading{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);margin-bottom:var(--space-5);flex-wrap:wrap}#heading p{margin-top:var(--space-2);color:var(--muted)}#root,#workspace,main,.stack>*,.grid2>*,.sim-grid>*,.row>*{min-width:0}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-1)}.pad{padding:var(--space-5)}.btn,.ghost,.link{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);font-size:var(--text-body);font-weight:600;line-height:1.3}.btn{padding:var(--space-3) var(--space-4);background:white;border:1px solid var(--color-border-control);min-height:40px;border-radius:var(--radius-md);transition:background .15s}.btn:hover{background:var(--color-surface-sunken);border-color:var(--color-action)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:var(--color-action-hover)}.btn.small{font-size:var(--text-caption);padding:var(--space-2) var(--space-3);min-height:34px}.btn.danger{color:var(--red);border-color:var(--color-danger)}.ghost{padding:var(--space-2);color:var(--muted);border-radius:var(--radius-md)}.link{color:var(--accent);text-align:left}.link:hover{text-decoration:underline}.row,.between{display:flex;align-items:center;gap:var(--space-3)}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.stack{display:grid;gap:var(--space-4);align-content:start}.grid2,.grid3,.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.sim-grid{grid-template-columns:minmax(0,1.1fr) minmax(315px,.9fr);align-items:start}.muted,.hint{color:var(--muted)}.hint{font-size:var(--text-body);line-height:1.5}.tiny{font-size:var(--text-caption);color:var(--muted)}.scroll{overflow:auto}.tag{display:inline-flex;gap:var(--space-1);align-items:center;font-size:var(--text-caption);font-weight:600;line-height:1.4;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--color-surface-sunken);color:var(--color-text-muted)}.tag.good{background:var(--soft);color:var(--accent)}.tag.sample,.warning{color:var(--color-warning);background:var(--color-warning-tint)}.warning,.note{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-body)}.note{background:var(--soft);color:var(--color-action)}.up{color:var(--accent)}.down{color:var(--color-danger)}.money{font-size:var(--text-title);font-weight:680;overflow-wrap:anywhere}.value{font-size:var(--text-display);font-weight:680;overflow-wrap:anywhere}.gapTop{margin-top:var(--space-4)}.line{border-top:1px solid var(--line);padding-top:var(--space-4)}.empty{text-align:center;padding:var(--space-7) var(--space-4)}.empty p{margin:var(--space-2) 0 var(--space-4)}
+table{width:100%;border-collapse:collapse;font-size:var(--text-body)}th,td{text-align:left;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-border)}th{background:var(--color-bg);font-weight:550;color:var(--muted);font-size:var(--text-caption)}tbody tr:last-child>td,tbody tr:last-child>th{border-bottom:0}.list{overflow:hidden}.list .scroll table{white-space:nowrap}.list td:first-child,.list th:first-child{padding-left:var(--space-5)}.list td:last-child,.list th:last-child{padding-right:var(--space-5)}.list tbody tr:hover{background:var(--color-bg)}.num{text-align:right}.avatar{background:var(--color-action-tint);color:var(--color-action);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:650;font-size:var(--text-caption);flex:none}.person{display:flex;align-items:center;gap:var(--space-3);text-align:left;font-weight:600}.person:hover strong{color:var(--accent);text-decoration:underline}.person small{display:block;font-size:var(--text-caption);font-weight:400;color:var(--muted);margin-top:1px}.person strong{font-weight:600;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:205px}.progress{height:6px;background:var(--color-border);border-radius:var(--radius-sm);overflow:hidden;min-width:64px}.progress i{display:block;height:100%;background:var(--color-self);border-radius:inherit}.progress i.low{background:var(--color-warning)}.hero{background:var(--color-hero);color:white;border-radius:var(--radius-lg);padding:var(--space-5) var(--space-5);display:grid;grid-template-columns:1fr 1.1fr;gap:var(--space-5);align-items:center;position:relative;overflow:hidden}.hero .value{font-size:var(--text-display);margin:var(--space-2) 0}.hero .hint,.hero .eyebrow{color:var(--color-on-hero-muted)}.mixbar{display:flex;gap:var(--space-1);height:12px;overflow:hidden;border-radius:var(--radius-sm);background:var(--teal-700);margin:var(--space-3) 0}.mixbar i{background:var(--color-self-on-hero)}.mixbar i+i{background:var(--color-team-on-hero)}.key{font-size:var(--text-caption);display:flex;align-items:center;gap:var(--space-2)}.swatch{width:9px;height:9px;border-radius:var(--radius-sm);display:inline-block;background:var(--color-self-on-hero)}.gold{background:var(--color-team-on-hero)}.metric p{font-size:var(--text-body);color:var(--muted)}.metric .money{margin:var(--space-2) 0 var(--space-1)}.metric .ico{color:var(--accent)}.metric .tag{padding:var(--space-2)}.mini-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:var(--space-4)}.mini-facts strong{display:block;margin-top:var(--space-1);font-size:var(--text-body)}
+summary{cursor:pointer;font-weight:600}details>summary{list-style:none;display:flex;gap:var(--space-3);align-items:center;justify-content:space-between}summary::-webkit-details-marker{display:none}details>summary:after{content:'+';font-size:var(--text-title);color:var(--accent)}details[open]>summary:after{content:'−'}details[open]>summary{margin-bottom:var(--space-4)}.choice{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) 0;font-size:var(--text-body)}.compact{max-width:235px}.seg{display:flex;background:var(--color-surface-sunken);border-radius:var(--radius-md);padding:var(--space-1);gap:var(--space-1)}.seg button{padding:var(--space-2) var(--space-3);flex:1;color:var(--muted);font-size:var(--text-body);border-radius:var(--radius-sm)}.seg button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:var(--shadow-1)}.range-row{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:2px var(--space-4)}.range-row label{grid-column:1}.range-row input[type=number]{grid-column:2;grid-row:1/3;text-align:right}.range-row .hint{font-weight:400}.payout{background:var(--color-hero);color:white;border-radius:var(--radius-lg);padding:var(--space-5)}.payout .value{margin:var(--space-2) 0}.payout .hint{color:var(--color-on-hero-muted)}.payout .line{border-color:var(--teal-700)}.calcrows>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);margin-top:var(--space-2)}.calcrows strong{text-align:right}.curve svg{width:100%;height:auto;display:block;touch-action:pan-y}.mini-action{padding:var(--space-2) 0}.points-row{font-size:var(--text-caption);color:var(--muted)}.scenario{display:flex;gap:var(--space-2);flex-wrap:wrap}.scenario .btn{border-radius:var(--radius-lg)}dialog{color:var(--ink);width:min(560px,94vw);border:0;box-shadow:var(--shadow-2);max-height:90dvh;border-radius:var(--radius-lg);padding:var(--space-5)}dialog::backdrop{background:rgb(19 42 43 / .38)}#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);border-radius:var(--radius-lg);background:var(--color-text);color:white;padding:var(--space-3) var(--space-4);z-index:10;box-shadow:var(--shadow-2);max-width:92vw;font-size:var(--text-body);display:none}#toast.visible{display:block}#dialog .row{flex-wrap:wrap}.mobile-only{display:none}
+@media(max-width:1120px){:root{--rail:194px}#rail{padding-inline:var(--space-3)}main{padding:var(--space-5) var(--space-5) var(--space-7)}#bar{padding-inline:var(--space-5)}.brand{font-size:var(--text-body)}.card.pad,.pad{padding:var(--space-4)}.grid3{gap:var(--space-3)}.grid2{gap:var(--space-3)}.hero{padding:var(--space-5)}.navlink{font-size:var(--text-body)}.money{font-size:var(--text-title)}}
+@media(max-width:960px){:root{--rail:0px}#rail{position:static;width:100%;border:0;padding:var(--space-2) var(--space-4);display:flex;flex-direction:row;align-items:center;overflow:auto;gap:var(--space-2)}#rail .rail-section,.local,.brand{display:none}.rail-bottom{margin:0;padding:0;display:flex}.navlink{width:auto;margin:0;padding:var(--space-2) var(--space-3);flex:none;gap:var(--space-2)}.mobile-only{display:flex}#bar{height:56px;border-top:1px solid var(--line)}}
+@media(max-width:745px){.sim-grid,.grid3,.hero{grid-template-columns:minmax(0,1fr)}.hero{gap:var(--space-4);padding:var(--space-5)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3 .metric:last-child{grid-column:1/-1}.card.pad,.pad{padding:var(--space-4)}main{padding:var(--space-5) var(--space-4) var(--space-7)}#heading{gap:var(--space-3);margin-bottom:var(--space-4)}#bar{padding:0 var(--space-4)}.date>span,.bar-name .label{display:none}.bar-name b{max-width:28vw}.bar-name{gap:var(--space-1)}.tag{font-size:var(--text-caption)}#bar .tag.sample{padding:var(--space-1) var(--space-2)}.btn{min-height:40px}.btn.small{min-height:36px}.hide-phone{display:none!important}.metric .money{font-size:var(--text-title)}.range-row{grid-template-columns:minmax(0,1fr) 118px;gap:var(--space-1) var(--space-3)}.navlink{font-size:var(--text-caption);flex-direction:column;padding:var(--space-2) var(--space-3);gap:var(--space-1)}.grid2{grid-template-columns:1fr}#rail{padding:var(--space-2);align-items:stretch}.navlink .ico{width:19px;height:19px}.person strong{max-width:144px}dialog{padding:var(--space-4)}.list td:first-child,.list th:first-child{padding-left:var(--space-4)}.list td:last-child,.list th:last-child{padding-right:var(--space-4)}.list td,.list th{padding:var(--space-3) var(--space-2)}.list .avatar{display:none}.compact{max-width:100%}.row.wrap>.compact{flex:auto}.grid2>*{min-width:0}h2{font-size:var(--text-body)}.stack{gap:var(--space-3)}.mini-facts{grid-template-columns:1fr 1fr}.card{border-radius:var(--radius-lg)}#bar input[type=date]{width:133px}.seg button{padding:var(--space-2) var(--space-2)}}
+@media(max-width:440px){.navlink{font-size:var(--text-caption);padding:var(--space-2) var(--space-2);flex:1}.navlink .ico{height:17px}.navlink span{white-space:nowrap}.bar-name b{max-width:23vw}#bar .bar-name .ico{display:none}.metric .money{font-size:var(--text-title)}.grid3 .metric{padding:var(--space-3)}.grid3 .metric .tag{display:none}.card .between{flex-wrap:wrap}.range-row input[type=number]{font-size:var(--text-body)}#rail{gap:2px}.tag.sample{white-space:nowrap}}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--color-text-muted) 50%),linear-gradient(135deg,var(--color-text-muted) 50%,transparent 50%)!important;background-position:calc(100% - 17px) 51%,calc(100% - 12px) 51%!important;background-size:5px 5px!important;background-repeat:no-repeat!important;padding-right:var(--space-6)!important}
+select[data-ref]{width:auto;max-width:200px}
+.ps-body>*,.ps-body,.ps-wrap,.ps-team-bands,.sim-grid .stack,.sim-grid aside,.sim-grid details{min-width:0}
+.range-row{grid-template-rows:auto auto}.range-row input[type=range]{grid-column:1;grid-row:2}.range-row input[type=number]{align-self:center}
+.sim-mobile{display:none}.sim-grid .payout .line{margin-top:var(--space-4)}.sim-grid .payout .calcrows{padding-top:var(--space-1)}
+.sim-grid .card .progress{margin-top:var(--space-3)}.sim-grid input[aria-invalid=true]{border-color:var(--red)}.sim-grid .payout{overflow-wrap:anywhere}.sim-grid .payout .value{font-size:var(--text-display)}
+@media(max-width:745px){
+#root:has(.sim-mobile){position:relative}.sim-mobile{display:flex;align-items:center;justify-content:space-between;background:var(--color-hero);color:white;padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);position:sticky;top:6px;margin-bottom:var(--space-3);z-index:3;box-shadow:var(--shadow-2)}.sim-mobile strong{font-size:var(--text-title)}
+.directory table,.directory tbody,.directory tr,.directory td{display:block}.directory thead{display:none}.directory .scroll table tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--space-1) var(--space-3);border-top:1px solid var(--line);padding:var(--space-4)}.directory tr[hidden]{display:none}.directory .scroll table tr td{padding:0;border:0;white-space:normal}.directory td:nth-child(2),.directory td:nth-child(3),.directory td:nth-child(4){grid-column:1;font-size:var(--text-caption);color:var(--muted)}.directory td:nth-child(2),.directory td:nth-child(3){display:none}.directory td:nth-child(4):before{content:'Reports to '}.directory td:last-child{grid-column:2;grid-row:1/3}.directory .scroll .btn svg{display:none}.directory .scroll .btn{padding-inline:var(--space-2)}.directory .tiny{display:none}.directory .person strong{white-space:normal}.ps-body{grid-template-columns:minmax(0,1fr)}.ps-section{min-width:0}.ps-section summary small{font-weight:400}
+}
+#dialog form>.line:last-child{position:sticky;bottom:-24px;background:white;margin-bottom:-14px;padding:var(--space-3) 0 var(--space-4);z-index:2}
+#dialog form{gap:var(--space-3)}#dialog label{gap:var(--space-1)}.sim-grid .sim-table{min-width:0;font-size:var(--text-caption)}.sim-grid .sim-table th,.sim-grid .sim-table td{padding:var(--space-2) var(--space-1)}.sim-grid .sim-table th{white-space:normal}.sim-grid .sim-table :is(td,th):last-child{text-align:right}
+.ps-section summary small{font-weight:400}.ps-status{position:sticky;top:8px;z-index:2;box-shadow:var(--shadow-2)}.ps-status .ps-errors{max-height:96px;overflow:auto}
+@media(max-width:745px){#dialog form>.line:last-child{bottom:-18px}.ps-status{position:static}.sim-grid .sim-table{font-size:var(--text-caption)}.sim-grid .sim-table td{padding:var(--space-2) var(--space-1)}.sim-grid .sim-table th{font-size:var(--text-caption)}.ps-body .ps-table{min-width:0;table-layout:fixed}.ps-table tr th,.ps-table tr td{padding:var(--space-2) var(--space-1)}.ps-table tr th:last-child,.ps-table tr td:last-child{width:55px}.ps-table .btn.small{font-size:var(--text-caption);padding:var(--space-1)}.ps-table .ps-input input[type=number]{padding:var(--space-2) var(--space-1);font-size:var(--text-body)}.ps-table .ps-input{gap:2px}.ps-table .ps-input span{display:none}.ps-table tr th{font-size:var(--text-caption)}.ps-table tr th:not(:last-child):after{content:' %'}.ps-table tr td{vertical-align:middle}.ps-table input[type=number]{appearance:textfield}.ps-table input::-webkit-inner-spin-button{display:none}.ps-body .ps-table .ps-input{min-width:0}.ps-section .ps-body{padding:var(--space-4)}}
+.person-editor,.person-section,.person-field,[data-person-preview]{display:grid;grid-template-columns:minmax(0,1fr)}
+[data-person-preview]{background:white;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.person-section{padding:var(--space-5) var(--space-5);gap:var(--space-4);border-bottom:1px solid var(--line)}
+.person-section h2{font-size:var(--text-title);margin-bottom:1px}
+.person-field label{font-size:var(--text-body);gap:var(--space-1)}
+.person-field label.choice{padding:0;cursor:pointer;gap:var(--space-2)}
+.person-field label.choice input{flex:none}
+.person-field input[data-inr]{text-align:left}
+#custom-target{margin-top:var(--space-3)}
+.person-field #target-error{margin-top:var(--space-1)}
+.person-actions{padding:var(--space-3) 0;position:sticky;bottom:0;background:var(--bg);z-index:1}
+.person-editor :is(input,select){scroll-margin-block:50px 98px}
+@media(max-width:745px){
+ .person-section{padding:var(--space-4);gap:var(--space-4)}.person-section h2{font-size:var(--text-body)}
+ .person-actions .row{gap:var(--space-2)}.person-actions .btn{padding:var(--space-2) var(--space-3)}
+}
+
+/* Bonus simulator. Every colour, size, space and radius comes from tokens.css. */
+
+/* Section identity: the same components take their hue from the section they sit in. */
+.zone-self,.part-self{--zone:var(--color-self);--zone-tint:var(--color-self-tint);--zone-line:var(--color-self-line);--zone-soft:var(--color-self-soft);--step-1:var(--teal-100);--step-2:var(--teal-200);--step-3:var(--teal-300);--zone-on-hero:var(--color-self-on-hero)}
+.zone-team,.part-team{--zone:var(--color-team);--zone-tint:var(--color-team-tint);--zone-line:var(--color-team-line);--zone-soft:var(--color-team-soft);--step-1:var(--gold-100);--step-2:var(--gold-200);--step-3:var(--gold-300);--zone-on-hero:var(--color-team-on-hero)}
+
+/* page */
+#workspace:has(.sim-page) main{max-width:960px;padding:var(--space-4) var(--space-4) var(--space-7)}
+#workspace:has(.sim-page) #heading{margin:0 0 var(--space-3)}
+#workspace:has(.sim-page) #heading p{display:none}
+#workspace:has(.sim-page) #bar{height:56px}
+.sim-page{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);font-size:var(--text-body)}
+.sim-page :is(input,select,button,summary){scroll-margin-top:168px}
+.sim-page .hint{font-size:var(--text-body)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-4);color:var(--color-text-muted)}
+.who select{max-width:240px}
+.who .link{min-height:var(--control-height)}
+.sim-plan-link{display:none}
+.print-who{display:none}
+
+/* total: the one dark surface, one number to look at first */
+.sim-page .payout{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-2) var(--space-6);padding:var(--space-3) var(--space-5);border-radius:var(--radius-lg);background:var(--color-hero);color:var(--color-on-hero);box-shadow:var(--shadow-2)}
+.payout :focus-visible{outline-color:var(--color-on-hero)}
+.hero-total span{display:block;font-size:var(--text-body);color:var(--color-on-hero-muted)}
+.hero-total strong{display:block;font-size:var(--text-display);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight)}
+.hero-parts{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)}
+.hero-parts>b{font-weight:var(--weight-regular);font-size:var(--text-title);color:var(--color-on-hero-muted)}
+.hero-part{display:grid;grid-template-columns:auto auto;column-gap:var(--space-2);align-items:center;min-height:var(--target-min);padding:var(--space-1) var(--space-3);border-radius:var(--radius-md);color:var(--color-on-hero);text-align:left}
+.hero-part:hover{background:rgb(255 255 255 / .08)}
+.hero-part .ico{grid-row:1/3;color:var(--zone-on-hero)}
+.hero-part span{font-size:var(--text-caption);color:var(--color-on-hero-muted)}
+.hero-part strong{font-size:var(--text-title);line-height:var(--leading-tight);color:var(--zone-on-hero)}
+.hero-note{grid-column:1/-1;font-size:var(--text-caption);color:var(--color-on-hero-muted)}
+
+/* the two sections: colour, icon, words and space keep them apart */
+.sim-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+.sim-panel{display:flex;flex-direction:column;gap:var(--space-4);min-width:0;padding:0 var(--space-5) var(--space-5);border:1px solid var(--zone-line);border-left:6px solid var(--zone);border-radius:var(--radius-lg);scroll-margin-top:120px}
+.sim-panel>*{min-width:0}
+.sim-panel>:empty,.sim-panel>[hidden],.sim-products:empty{display:none}
+.zone-head{display:flex;align-items:center;gap:var(--space-3);margin:0 calc(-1 * var(--space-5));padding:var(--space-3) var(--space-5);background:var(--zone-tint);border-bottom:1px solid var(--zone-line);border-radius:0 var(--radius-lg) 0 0}
+.zone-head .ico{width:36px;height:36px;padding:var(--space-2);border-radius:var(--radius-pill);background:var(--zone);color:var(--color-on-strong)}
+.zone-head h2{flex:1;min-width:0;font-size:var(--text-title);color:var(--zone)}
+.zone-head p{text-align:right}
+.zone-head p span{display:block;font-size:var(--text-caption);color:var(--color-text-muted)}
+.zone-head p strong{display:block;font-size:var(--text-title);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);color:var(--zone)}
+
+/* where you stand, in one line: collected of target, and how far */
+.sim-progress{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-1) var(--space-3);margin-top:var(--space-1)}
+.sim-progress p{min-width:0;color:var(--color-text-muted)}
+.sim-progress p strong{font-size:var(--text-title);color:var(--color-text);letter-spacing:var(--tracking-tight)}
+.sim-progress p b{color:var(--color-goal);font-weight:var(--weight-bold)}
+.sim-progress em{font-style:normal;font-size:var(--text-title);font-weight:var(--weight-bold)}
+
+.meter-track{position:relative;height:16px;margin-top:var(--space-1);border-radius:var(--radius-sm);background:repeating-linear-gradient(135deg,var(--gray-100) 0 5px,var(--gray-200) 5px 7px)}
+.meter-zone{position:absolute;top:0;bottom:0}
+.meter-zone[data-step="1"]{background:var(--step-1)}
+.meter-zone[data-step="2"]{background:var(--step-2)}
+.meter-zone[data-step="3"]{background:var(--step-3);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.meter-fill{position:absolute;left:0;top:5px;height:6px;border-radius:0 var(--radius-pill) var(--radius-pill) 0;background:var(--zone);box-shadow:0 0 0 1px var(--color-surface)}
+.meter-mark{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--color-surface)}
+.meter-mark.meter-goal{top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:var(--radius-pill);background:var(--color-goal)}
+.meter-labels{position:relative;height:20px;font-size:var(--text-caption);color:var(--color-text-muted)}
+.meter-labels span{position:absolute;top:var(--space-1);transform:translateX(-50%);white-space:nowrap}
+.meter-labels .meter-goal{color:var(--color-goal);font-weight:var(--weight-semibold)}
+
+/* what to do next: the same row design as the conditions below, with an indigo (goal) mark */
+.next-step{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--space-3);align-items:center;padding:var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.next-step i{grid-row:1/span 2;display:grid;place-items:center;width:24px;height:24px;border-radius:var(--radius-pill);background:var(--color-goal-tint);color:var(--color-goal);font-style:normal;font-weight:var(--weight-bold)}
+.next-step b{grid-column:2;font-weight:var(--weight-semibold);line-height:var(--leading-tight)}
+.next-step b em{font-style:normal;color:var(--color-goal)}
+.next-step span{grid-column:2;margin-top:2px;font-size:var(--text-caption);color:var(--color-text-muted)}
+.next-step.is-stop{background:var(--color-danger-tint)}
+.next-step.is-stop i{background:var(--color-danger);color:var(--color-on-strong)}
+.next-step.is-stop b em{color:var(--color-danger)}
+.next-step.is-top i{background:var(--color-success-tint);color:var(--color-success)}
+
+/* inputs */
+.sim-products span{display:block;font-size:var(--text-caption);color:var(--color-text-muted);overflow-wrap:anywhere}
+.pair-input{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.cash-control{display:grid;gap:var(--space-1);min-width:0}
+.cash-control label{display:flex;align-items:center;gap:var(--space-2)}
+.cash-control label:before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--zone-soft)}
+.cash-control.high label:before{background:var(--zone)}
+.cash-control input[data-inr]{min-height:var(--target-min);padding:var(--space-2) var(--space-3);font-size:var(--text-title);font-weight:var(--weight-semibold);text-align:left}
+.sim-page .cash-control input[type=range]{accent-color:var(--zone)}
+.sim-page input[aria-invalid=true],input[data-inr]:invalid{border-color:var(--color-danger)}
+
+/* the conditions that decide the bonus */
+.checks{list-style:none;margin:0;padding:0;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:var(--space-3);padding:var(--space-3)}
+.check+.check{border-top:1px solid var(--color-border)}
+.check i{display:grid;place-items:center;width:24px;height:24px;border-radius:var(--radius-pill);background:var(--color-success-tint);color:var(--color-success);font-style:normal;font-weight:var(--weight-bold)}
+.check b{display:block;font-weight:var(--weight-semibold);line-height:var(--leading-tight)}
+.check span span{display:block;color:var(--color-text-muted);font-size:var(--text-caption);margin-top:2px}
+.check em{font-style:normal;font-size:var(--text-caption);font-weight:var(--weight-semibold);color:var(--color-success)}
+.check.sb-miss{background:var(--color-danger-tint)}
+.check.sb-miss i{background:var(--color-danger);color:var(--color-on-strong)}
+.check.sb-miss em,.check.sb-miss span span{color:var(--color-danger)}
+
+.sim-panel .price-body{grid-template-columns:minmax(0,1fr)}
+.sim-panel :is(label,input,.price-body){min-width:0}
+
+/* folded rows: each names what it holds and opens on demand */
+.folds{border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.folds>*+*{border-top:1px solid var(--color-border)}
+.fold>summary,.folds .price-check>summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--target-min);margin:0;padding:var(--space-2) var(--space-3);font-size:var(--text-body);font-weight:var(--weight-semibold)}
+.fold>summary>span{min-width:0}
+.fold>summary small{display:block;font-weight:var(--weight-regular);color:var(--color-text-muted);line-height:var(--leading-tight);margin-top:2px}
+.fold>summary small:empty{display:none}
+.fold>summary small.is-ok{color:var(--color-success)}
+.fold>summary small.is-miss{color:var(--color-danger)}
+.fold[open]>summary{margin:0}
+.fold-body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);padding:0 var(--space-3) var(--space-3)}
+.fold-body>[data-checks-own],.fold-body>[data-checks-team]{margin:0 calc(-1 * var(--space-3)) calc(-1 * var(--space-3));border-top:1px solid var(--color-border)}
+.folds .checks{border:0;border-radius:0}
+.folds .price-check{border-width:1px 0 0;border-radius:0;background:none}
+.folds .price-check[open]>summary{border-bottom:0}
+.folds .price-body{padding:0 var(--space-3) var(--space-3)}
+.juniors-body{display:grid}
+.team-options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.team-options .seg button{white-space:nowrap;min-height:32px}
+.manual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.seller-labels,.seller-entry{display:grid;grid-template-columns:minmax(96px,1.3fr) repeat(3,minmax(0,1fr)) minmax(0,.7fr);gap:var(--space-2);align-items:center;margin-right:var(--space-6)}
+.seller-labels{margin-bottom:var(--space-1);font-size:var(--text-caption);color:var(--color-text-muted);text-align:right}
+.seller-labels span:first-child{text-align:left}
+.seller-entry{position:relative;margin-top:var(--space-1)}
+.seller-name{display:flex;align-items:center;gap:var(--space-2);min-height:var(--control-height);cursor:pointer}
+.seller-name span{overflow-wrap:anywhere;line-height:var(--leading-tight)}
+.seller-name input{flex-shrink:0}
+.seller-entry label.seller-money{display:block}
+.seller-money>span:not(.hint){display:none}
+.seller-entry input[type=text],.seller-entry input[type=number]{min-height:var(--control-height);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);font-size:var(--text-body);text-align:right;appearance:textfield}
+.seller-entry input::-webkit-inner-spin-button{display:none}
+.seller-entry.excluded .seller-money{opacity:.5}
+.seller-entry.excluded .seller-name span{text-decoration:line-through}
+.remove-test{position:absolute;right:calc(-1 * var(--space-6));display:flex;align-items:center;justify-content:center;width:var(--space-6);height:var(--control-height);color:var(--color-danger)}
+.team-test .link{min-height:var(--control-height)}
+
+/* the working, one level down */
+.fold.calc-callout>summary{color:var(--zone)}
+
+/* rate table: one card per bonus, three columns, room to breathe */
+.sim-rates{padding:var(--space-3) var(--space-5)}
+.sim-rates>summary{min-height:var(--target-min)}
+.sim-rates>summary small{margin-left:var(--space-2);font-weight:var(--weight-regular);color:var(--color-text-muted)}
+.sim-rates[open]{padding-bottom:var(--space-5)}
+.rate-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)}
+.rate-controls p{color:var(--color-text-muted);font-size:var(--text-caption)}
+.rate-controls .seg button{white-space:nowrap;min-height:32px}
+.sim-rates [data-rates-body]{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+.rate-card{min-width:0;border:1px solid var(--zone-line);border-left:6px solid var(--zone);border-radius:var(--radius-lg);overflow:hidden}
+.rate-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);padding:var(--space-4);background:var(--zone-tint)}
+.rate-head .ico{color:var(--zone)}
+.rate-head h3{flex:1;color:var(--zone);font-size:var(--text-body)}
+.rate-head span{font-size:var(--text-caption);color:var(--color-text-muted)}
+.rate-head span b{font-size:var(--text-body);color:var(--color-text)}
+.rate-card table{table-layout:fixed}
+.rate-card caption{padding:var(--space-4) var(--space-4) var(--space-2);text-align:left;font-size:var(--text-caption);color:var(--color-text-muted)}
+.sim-rates .rate-card :is(td,th){padding:var(--space-4);vertical-align:middle;line-height:var(--leading-tight)}
+.sim-rates .rate-card thead th{background:none;padding-block:var(--space-2);font-weight:var(--weight-semibold);color:var(--color-text-muted)}
+.sim-rates .rate-card thead th:first-child{width:50%}
+.sim-rates .rate-card tbody th{background:none;color:inherit;font-weight:var(--weight-regular)}
+.sim-rates .rate-card tbody b{font-weight:var(--weight-semibold)}
+.sim-rates .rate-card tbody th b{display:block}
+.sim-rates .rate-card small{display:block;margin-top:var(--space-1);color:var(--color-text-muted)}
+.sim-rates .rate-card em{display:inline-block;margin-top:var(--space-2);padding:2px var(--space-2);border-radius:var(--radius-pill);background:var(--zone);color:var(--color-on-strong);font-size:var(--text-caption);font-style:normal;font-weight:var(--weight-semibold)}
+.sim-rates .current-slab{background:var(--zone-tint)}
+.rate-basis{padding:var(--space-3) var(--space-4);font-size:var(--text-caption);color:var(--color-text-muted)}
+
+/* extra tools */
+.sim-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);align-items:start}
+.sim-extras details{min-width:0;padding:var(--space-2) var(--space-4)}
+.sim-extras summary{min-height:var(--target-min)}
+.sim-extras .scenario{margin:var(--space-2) 0}
+.sim-extras .curve,.sim-extras .curve svg{height:130px}
+.curve path,.curve polyline{fill:none}
+.curve-grid{stroke:var(--color-border);stroke-width:.5}
+.curve-target{stroke:var(--color-goal);stroke-width:.8;stroke-dasharray:2 2}
+.curve-now{stroke:var(--color-border-control);stroke-width:.8}
+.curve-line{stroke:var(--color-self);stroke-width:1.6}
+.curve-cursor{stroke:var(--color-text);stroke-width:.5}
+.curve-key{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);font-size:var(--text-caption)}
+.curve-key span{display:flex;align-items:center;gap:var(--space-1)}
+.curve-key span:before{content:"";width:14px;border-top:2px solid var(--color-self)}
+.curve-key span:nth-child(n+2):before{width:0;height:12px;border-top:none;border-left:2px dashed var(--color-goal)}
+.curve-key span:nth-child(3):before{border-left:2px solid var(--color-border-control)}
+
+@media(max-width:745px){
+ .sim-extras{grid-template-columns:minmax(0,1fr)}
+ #workspace:has(.sim-page) main{padding:var(--space-3) var(--space-3) var(--space-7)}
+ .sim-page .payout{grid-template-columns:minmax(0,1fr);gap:var(--space-2);padding:var(--space-3) var(--space-4)}
+ .hero-total{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}
+ .hero-parts{justify-content:space-between;gap:var(--space-1)}
+ .hero-part{flex:1;display:block;padding:0 var(--space-1);min-height:40px}
+ .hero-part .ico{display:none}
+ .hero-part span,.hero-part strong{display:block}
+ .hero-part.part-team{text-align:right}
+ .sim-panel{padding:0 var(--space-3) var(--space-4)}
+ .zone-head{margin:0 calc(-1 * var(--space-3));padding:var(--space-3)}
+ .zone-head h2{font-size:var(--text-body)}
+ .zone-head p strong{font-size:var(--text-title)}
+}
+@media(max-width:510px){
+ #workspace:has(.sim-page) #heading{gap:var(--space-2);flex-wrap:nowrap}
+ #workspace:has(.sim-page) #heading h1{font-size:var(--text-title)}
+ #workspace:has(.sim-page) #heading .btn{padding:var(--space-2);font-size:var(--text-caption)}
+ .who select[data-person]{max-width:100%;flex:1 1 100%}
+ .pair-input{grid-template-columns:minmax(0,1fr)}
+ .manual-grid{grid-template-columns:minmax(0,1fr)}
+ .seller-labels{display:none}
+ .seller-entry{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 var(--space-3)}
+ .seller-name{grid-column:1/-1}
+ .seller-money>span:not(.hint){display:block;margin-bottom:2px;font-size:var(--text-caption);font-weight:var(--weight-regular);color:var(--color-text-muted)}
+ .seller-entry input[type=text],.seller-entry input[type=number]{font-size:var(--text-body);min-height:var(--target-min)}
+ .remove-test{top:0;right:0}
+ .sim-rates{padding:var(--space-2) var(--space-3)}
+ .sim-rates[open]{padding-bottom:var(--space-3)}
+ .sim-rates>summary small{display:block;margin:2px 0 0}
+ .rate-head{padding:var(--space-3)}
+ .rate-card caption{padding:var(--space-3) var(--space-3) var(--space-2)}
+ .sim-rates .rate-card :is(td,th){padding:var(--space-3) var(--space-2)}
+ .rate-basis{padding:var(--space-3)}
+}
+
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body:has(.sim-page){background:var(--color-surface)}
+ #layout:has(.sim-page) #rail,#workspace:has(.sim-page) #bar,#workspace:has(.sim-page) #heading .btn,.sim-page .who select,.sim-page button,.sim-page input[type=range],.sim-page .seg,.sim-page .sim-extras,.sim-page .sim-rates,.sim-page .price-check,.sim-page .sim-products,.sim-page .seller-name input,.sim-page .excluded,.sim-page .hero-note,.sim-page .team-test,.sim-page .meter,.sim-page .juniors>summary,.sim-page .juniors-body>.hint,.sim-page .fold:not(.calc-callout)>summary,.sim-page .zone-head .ico,.sim-page .calc-callout>summary::after{display:none!important}
+ #workspace:has(.sim-page){margin:0}
+ #workspace:has(.sim-page) main{padding:0}
+ #workspace:has(.sim-page) #heading{margin-bottom:var(--space-1)}
+ .sim-page{display:block;font-size:11px}
+ .print-who{display:inline}
+ .sim-page .payout{position:static;display:flex;justify-content:space-between;margin:var(--space-2) 0;padding:var(--space-2) var(--space-3);border:1px solid var(--color-border-control);background:var(--color-surface);box-shadow:none}
+ .sim-page .payout *{color:var(--color-text)!important}
+ .sim-page .hero-total strong{font-size:18px}
+ .sim-page .hero-parts{gap:var(--space-4)}
+ .sim-page .hero-parts button{display:block!important;min-height:0;padding:0}
+ .sim-page .hero-part strong{display:block;font-size:13px}
+ .sim-page .sim-pair{display:block}
+ .sim-page .sim-panel{display:grid;grid-template-columns:40% minmax(0,1fr);align-content:start;align-items:start;gap:var(--space-1) var(--space-3);margin:var(--space-2) 0;padding:0 var(--space-2) var(--space-2);break-inside:avoid}
+ .sim-page .sim-panel>*,.sim-page .folds>*{grid-column:1}
+ .sim-page .folds{display:contents}
+ .sim-page .folds>*+*{border:0}
+ .sim-page .fold-body{gap:var(--space-1);padding:0}
+ .sim-page .zone-head{grid-column:1/-1;margin:0 calc(-1 * var(--space-2));padding:var(--space-1) var(--space-2)}
+ .sim-page .zone-head h2{font-size:13px}
+ .sim-page .zone-head p strong{font-size:14px}
+ .sim-page .sim-panel .calc-callout{grid-column:2;grid-row:2/12;border:0;margin:0;padding:0}
+ .sim-page .fold.calc-callout>summary{min-height:0;margin:0 0 2px;padding:0;font-size:11px}
+ .sim-page .fold-body>[data-checks-own],.sim-page .fold-body>[data-checks-team]{margin:0;border:0}
+ .sim-page .sim-progress{margin:0}
+ .sim-page .sim-progress :is(p,strong,em){font-size:10px}
+ .sim-page .next-step{grid-template-columns:14px minmax(0,1fr);column-gap:var(--space-1);padding:2px var(--space-2)}
+ .sim-page .next-step i{width:12px;height:12px;font-size:9px}
+ .sim-page .pair-input{gap:var(--space-2)}
+ .sim-page .cash-control label{font-size:10px}
+ .sim-page .cash-control input[data-inr]{min-height:0;padding:0;border:0;font-size:11px}
+ .sim-page .hero-part span{white-space:nowrap}
+ .sim-page .next-step b{font-size:11px}
+ .sim-page .next-step span{margin:0;font-size:10px}
+ .sim-page .checks{border:0}
+ .sim-page .check{grid-template-columns:14px minmax(0,1fr) auto;gap:var(--space-1);padding:1px 0}
+ .sim-page .check i{width:12px;height:12px;font-size:9px}
+ .sim-page .check b,.sim-page .check span span,.sim-page .check em{font-size:10px;margin:0}
+ .sim-page .juniors-body{display:block}
+ .sim-page .seller-labels,.sim-page .seller-entry{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) minmax(0,.6fr);gap:2px;margin:0}
+ .sim-page .seller-labels{font-size:8px}
+ .sim-page .seller-labels span:first-child{visibility:hidden}
+ .sim-page .seller-name{grid-column:auto;min-height:0;font-size:9px}
+ .sim-page .seller-money>span:not(.hint){display:none}
+ .sim-page .seller-entry input[type=text],.sim-page .seller-entry input[type=number]{min-height:0;padding:0;border:0;font-size:9px;text-align:right}
+}
+
+/* The slab ladder inside "How your bonus works". */
+.sim-breakdown{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);line-height:var(--leading-body);font-variant-numeric:tabular-nums}
+.sb-mix,.sb-note{color:var(--color-text-muted);font-size:var(--text-caption)}
+.sim-breakdown table{table-layout:fixed;font-size:inherit}
+.sim-breakdown table :is(th,td){padding:var(--space-2) var(--space-1);border-bottom:1px solid var(--color-border);text-align:right;font-weight:var(--weight-regular);vertical-align:middle}
+.sim-breakdown table :is(th,td):first-child{text-align:left}
+.sim-breakdown table thead th{background:var(--zone-tint);color:var(--color-text);font-size:var(--text-caption);font-weight:var(--weight-semibold);line-height:var(--leading-tight)}
+.sim-breakdown thead small{display:block;font-weight:var(--weight-regular);color:var(--color-text-muted)}
+.sim-breakdown [data-slab-table]>thead th:first-child{width:31%}
+.sim-breakdown [data-slab-table]>tbody>tr>td[colspan]{padding:0}
+.sb-none td,.sb-ahead td{color:var(--color-text-muted)}
+.sim-breakdown em{display:block;width:fit-content;margin-top:2px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--zone);color:var(--color-on-strong);font-size:var(--text-caption);font-style:normal;font-weight:var(--weight-semibold)}
+
+/* a slab row opens to show its low and high margin split */
+.sim-breakdown details>summary{display:grid;grid-template-columns:31% 23% 23% 23%;align-items:center;gap:0;margin:0;font-weight:var(--weight-regular);text-align:right}
+.sim-breakdown details>summary::after{display:none}
+.sim-breakdown details>summary>*{padding:var(--space-2) var(--space-1);min-width:0}
+.sim-breakdown details>summary>b{font-weight:var(--weight-bold)}
+.sim-breakdown details>summary>span:first-child{text-align:left;font-weight:var(--weight-semibold);color:var(--zone)}
+.sim-breakdown details>summary>span:first-child::before{content:"";display:inline-block;width:6px;height:6px;margin:0 var(--space-2) 1px 2px;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);transition:transform var(--motion-fast) var(--ease)}
+.sim-breakdown details[open]>summary>span:first-child::before{transform:rotate(45deg)}
+.sim-breakdown details[open]>summary{margin:0}
+.sim-breakdown details>summary:hover{background:var(--color-surface-sunken)}
+.sim-breakdown details.sb-here>summary{background:var(--zone-tint)}
+.sim-breakdown .sb-detail{font-size:var(--text-caption);background:var(--color-surface-sunken)}
+.sim-breakdown .sb-detail :is(th,td){padding:var(--space-1)}
+.sim-breakdown .sb-detail :is(th,td){background:transparent}
+.sim-breakdown .sb-detail tbody tr:last-child>*{border-bottom:0}
+
+.sb-line{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-2)}
+.sb-line b{text-align:right;white-space:nowrap}
+.sb-line[data-price-cut] b{color:var(--color-danger)}
+.sb-line[data-final-bonus]{align-items:center;padding:var(--space-3);border-radius:var(--radius-md);background:var(--zone-tint);color:var(--zone);font-weight:var(--weight-semibold)}
+.sb-line[data-final-bonus] b{font-size:var(--text-title)}
+
+/* team result: what the team earns × your cut = your team bonus */
+.sb-equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.7fr) auto minmax(0,1fr);align-items:center;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-md);background:var(--zone-tint)}
+.sb-equation span{min-width:0}
+.sb-equation small{display:block;font-size:var(--text-caption);color:var(--color-text-muted)}
+.sb-equation b{display:block;font-weight:var(--weight-semibold);white-space:nowrap}
+.sb-equation i{font-style:normal;color:var(--color-text-muted)}
+.sb-equation .sb-result{text-align:right;color:var(--zone)}
+.sb-equation .sb-result b{font-size:var(--text-title);font-weight:var(--weight-bold)}
+
+@media(max-width:510px){
+ .sim-breakdown table :is(th,td),.sim-breakdown details>summary>*{padding:var(--space-2) 2px;font-size:var(--text-caption)}
+ /* An amount never breaks in the middle: give the widest column more room. */
+ .sim-breakdown [data-slab-table]>thead th:nth-child(1){width:26%}
+ .sim-breakdown [data-slab-table]>thead th:nth-child(2){width:30%}
+ .sim-breakdown [data-slab-table]>thead th:nth-child(3){width:21%}
+ .sim-breakdown [data-slab-table]>thead th:nth-child(4){width:23%}
+ .sim-breakdown details>summary{grid-template-columns:26% 30% 21% 23%}
+ .sim-breakdown tbody :is(td,th),.sim-breakdown details>summary>*{white-space:nowrap}
+}
+@media print{
+ .sim-breakdown{gap:2px;font-size:10px;line-height:1.2}
+ .sim-breakdown table :is(th,td),.sim-breakdown details>summary>*{padding:1px 3px;font-size:9.5px}
+ .sim-breakdown details>summary>span:first-child::before,.sim-breakdown .sb-detail{display:none}
+ .sim-breakdown em{display:inline;margin-left:4px;padding:0;background:none;color:inherit;font-size:9px}
+ .sb-mix,.sb-note{font-size:9px}
+ .sim-breakdown table thead :is(th,small){font-size:9px}
+ .sb-line[data-final-bonus]{padding:2px 3px}
+ .sb-equation{padding:2px 3px;gap:4px}
+ .sb-equation .sb-result b{font-size:11px}
+ .sb-line[data-final-bonus] b{font-size:11px}
+}
+
+.price-check{border:1px solid var(--color-border);background:var(--color-bg);border-radius:var(--radius-lg);color:var(--color-text);font-size:var(--text-body);min-width:0}
+.price-check>summary{cursor:pointer;list-style:none;padding:var(--space-3) var(--space-4);display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);font-size:var(--text-body);font-weight:600}
+.price-check>summary::-webkit-details-marker{display:none}
+.price-check>summary::after{content:'+';font-size:var(--text-title);line-height:1;color:var(--color-action)}
+.price-check[open]>summary{margin:0;border-bottom:1px solid var(--color-border)}
+.price-check[open]>summary::after{content:'−'}
+.price-check small,.price-check p{display:block;color:var(--color-text-muted);font-size:var(--text-body);line-height:1.45;font-weight:400;margin:var(--space-1) 0 0}
+.price-body,.bill-inputs{display:grid;gap:var(--space-4)}.price-body{padding:var(--space-4)}.price-body>*{min-width:0}.price-body label{display:grid;gap:var(--space-1);min-width:0;font-size:var(--text-body);font-weight:600;margin:0}.price-body input,.price-body select{margin:0;min-width:0;font-weight:400}.price-body small{margin:0}.price-body .price-effect{font-weight:600;color:var(--color-action)}.price-body [hidden]{display:none!important}
+[data-bill-summary]:not(:empty){background:white;border:1px solid var(--color-border);padding:var(--space-3) var(--space-3);border-radius:var(--radius-md);font-size:var(--text-body);line-height:1.5}
+[data-bill-summary]:empty{display:none}
+[data-inr]{font-variant-numeric:tabular-nums;text-align:right}
+.price-check p.msp-note{margin:0;background:var(--color-surface-sunken);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md)}
+
+/* Money lost to a low selling price is the one thing in this panel that must not be missed. */
+.price-body .price-effect.is-loss{padding:var(--space-3) var(--space-4);border:1px solid var(--color-danger);border-left-width:6px;border-radius:var(--radius-md);background:var(--color-danger-tint);color:var(--color-danger);line-height:var(--leading-body)}
+.price-effect.is-loss b{font-size:var(--text-title);white-space:nowrap}
+
+/* The one-person plan file: the Simulator's cards, without the workspace around them. */
+body.plan{margin:0;background:var(--color-bg)}
+.plan main{max-width:960px;margin:auto;padding:var(--space-4) var(--space-4) var(--space-7)}
+.plan-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.plan-head h1{overflow-wrap:anywhere}
+.plan-head p{color:var(--color-text-muted)}
+.plan-head .plan-kind{font-size:var(--text-caption);font-weight:var(--weight-semibold);color:var(--color-action)}
+.qualify{padding:var(--space-3) var(--space-4);border-left:3px solid var(--color-goal);border-radius:var(--radius-md);background:var(--color-goal-tint);overflow-wrap:anywhere}
+.qualify p+p{margin-top:var(--space-1)}
+.plan-actions{display:flex;gap:var(--space-5)}
+.plan-actions .link{min-height:var(--target-min)}
+.plan [data-rates-body]{margin-bottom:var(--space-2)}
+.plan-rules{padding:var(--space-3) var(--space-5)}
+.plan-rules>summary{min-height:var(--target-min)}
+.plan-rules[open]{padding-bottom:var(--space-5)}
+.plan-rules section+section{margin-top:var(--space-5);padding-top:var(--space-5);border-top:1px solid var(--color-border)}
+.plan-rules h2{margin-bottom:var(--space-2);font-size:var(--text-body)}
+.plan-rules p{margin-top:var(--space-2);overflow-wrap:anywhere}
+.plan-rules .worked .sim-breakdown{margin-top:var(--space-3)}
+.plan-rules .worked .sim-breakdown em{display:none}
+@media(max-width:510px){.plan main{padding:var(--space-3) var(--space-3) var(--space-7)}.plan-head .btn{width:100%}.plan-rules{padding:var(--space-2) var(--space-3)}}
+/* On paper: the rates, the example, the price rules and the terms. The blank calculator stays on screen. */
+@media print{
+ .plan main{max-width:none;padding:0}
+ .plan .sim-page .payout,.plan .sim-pair,.plan-actions,.plan-head .btn,.plan .sim-rates>summary,.plan .plan-rules>summary,.plan .rate-controls{display:none!important}
+ .plan .sim-page .sim-rates,.plan-rules{display:block!important;border:0;box-shadow:none;margin:0;padding:0}
+ .plan-head h1{font-size:18px}
+ .qualify{margin:4px 0;padding:4px 8px}
+ .plan [data-rates-body]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .plan .sim-rates .rate-card :is(td,th){padding:2px 4px;font-size:9px}
+ .plan .rate-head{padding:3px 6px}
+ .plan .rate-head :is(h3,b,span){font-size:10px}
+ .plan .rate-card :is(caption,.rate-basis){padding:2px 4px;font-size:8px}
+ .plan .rate-card small{margin:0;font-size:8px}
+ .plan-rules section+section{margin-top:6px;padding-top:6px}
+ .plan-rules h2{margin:0 0 2px;font-size:11px}
+ .plan .plan-rules p,.plan .plan-rules .hint{margin-top:2px;font-size:9px}
+ .plan-rules{break-inside:auto}
+}
+</style></head>
+    <body class="plan"><main><div class="sim-page">
+    <header class="plan-head"><div><p class="plan-kind">Sample plan · 13 Dec 2026</p>
+      <h1>Aarav Sharma</h1><p>RM · Monthly target ₹15,00,000</p></div>
+      <button class="btn" id="print" type="button"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 18H3V9h18v9h-3M6 14h12v7H6z"/></svg> Print / save PDF</button></header>
+    <noscript><p class="warning">Open this file in a web browser such as Chrome or Safari to work out your bonus.</p></noscript>
+    <div class="qualify"><p>Collect more than ₹12,00,000 in total. At least ₹3,75,000 of the total must come from high margin products.</p><p>The team must collect more than ₹24,00,000 in total. At least ₹7,50,000 of the total must come from high margin products.</p></div>
+    <section class="payout" id="hero" data-sim-output aria-live="polite"></section>
+    <div class="plan-actions"><button class="link" id="example" type="button">Try an example</button><button class="link" id="reset" type="button">Clear amounts</button></div>
+    <div class="sim-pair"><section class="card sim-panel zone-self" data-zone="own">
+    <header class="zone-head"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M12 3a4 4 0 1 0 .01 0"/></svg><h2>Personal collection</h2><p><span>Bonus</span><strong data-zone-total="own"></strong></p></header>
+    <div class="sim-progress" data-targets="own">
+      <p><strong data-sum-own></strong> collected of <b data-target-own></b> monthly target</p>
+      <em data-reached-own></em>
+    </div>
+    <div data-meter-own></div>
+    <div class="next-step" data-next-own></div>
+    <div class="folds"><details class="fold " data-amounts="own" open><summary><span>Amounts collected<small data-fold-note></small></span></summary><div class="fold-body"><p class="hint">Enter payments received from customers this month. Leave unpaid bills out.</p>
+        <div class="pair-input"><div class="cash-control low"><label for="p-basic">Low margin product (₹)</label>
+      <input id="p-basic" type="text" data-inr inputmode="numeric" value="0">
+      <input type="range" aria-label="Low margin product slider" min="0" max="3000000" data-max="3000000" step="1000" data-slide="p-basic" value="0"></div><div class="cash-control high"><label for="p-advanced">High margin product (₹)</label>
+      <input id="p-advanced" type="text" data-inr inputmode="numeric" value="0">
+      <input type="range" aria-label="High margin product slider" min="0" max="3000000" data-max="3000000" step="1000" data-slide="p-advanced" value="0"></div></div></div></details><details class="fold " data-conditions="own"><summary><span>Conditions<small data-fold-note></small></span></summary><div class="fold-body"><div data-checks-own></div></div></details><details class="price-check" data-price="p-" >
+    <summary><span>Check selling prices<small data-price-label></small></span></summary>
+    <div class="price-body">
+    <p class="msp-note"><b>MSP (minimum selling price)</b> is the lowest price the company sets for a product. This checks how much of MSP the goods were sold at.</p>
+    <label>How will you enter the selling price?
+      <select id="p-pricing"><option value="quick" selected>As a % of MSP</option><option value="detail" >From this month’s bills</option></select>
+    </label>
+    <div id="p-quick" >
+      <label>Price as % of MSP
+        <input type="number" min="0" step="any" inputmode="decimal" id="p-msp" value="100">
+      </label>
+      
+      <p>Example: goods worth ₹20,00,000 at MSP, sold for ₹19,00,000, were sold at 95% of MSP. Enter 100 if sold at MSP.</p>
+      <p>Use the price after contractor points.</p>
+      
+    </div>
+    <div id="p-detail" hidden class="bill-inputs">
+      <p>Use all bills issued this month, even if customers haven’t paid yet. Enter amounts in rupees.</p>
+      <label >What did you bill customers?<input type="text" data-inr inputmode="numeric" id="p-invoice" value="0"><small>Enter the total after discounts, before subtracting the cost of contractor points.</small></label>
+      <label >What is the MSP total for these goods?<input type="text" data-inr inputmode="numeric" id="p-floor" value="0"><small>Multiply each product’s MSP by the quantity sold. Add the amounts together.</small></label>
+      <label hidden>Cost of points included by the company<input type="text" data-inr inputmode="numeric" id="p-standard" value="0"><small>Enter the rupee cost of the usual contractor offer.</small></label>
+      <label >Extra contractor points in rupees<input type="text" data-inr inputmode="numeric" id="p-extra" value="0"><small>Enter only the cost of points you offered beyond the company’s usual offer. Use 0 for none.</small></label>
+      <p>The company covers the usual contractor points. If you offer ₹20 in extra points on a ₹410 sale, we count ₹390.</p>
+      <div data-bill-summary></div>
+    </div>
+    <div class="price-effect" data-price-effect></div>
+    </div>
+  </details><details class="fold calc-callout" id="p-formula"><summary><span>How your personal bonus works<small data-fold-note></small></span></summary><div class="fold-body" data-math></div></details></div>
+  </section><section class="card sim-panel zone-team" data-zone="team">
+    <header class="zone-head"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M9 3a4 4 0 1 0 .01 0M16 4a4 4 0 0 1 0 7M18 14q4 1 4 6"/></svg><h2>Team’s collection</h2><p><span>Bonus</span><strong data-zone-total="team"></strong></p></header>
+    <div class="sim-progress" data-targets="team">
+      <p><strong data-sum-team></strong> collected of <b data-target-team></b> team target</p>
+      <em data-reached-team></em>
+    </div>
+    <div data-meter-team></div>
+    <div class="next-step" data-next-team></div>
+    <div class="folds"><details class="fold " data-amounts="team"><summary><span>Amounts collected<small data-fold-note></small></span></summary><div class="fold-body"><p class="hint">Enter what your team collected. Leave your own sales out.</p>
+        <div class="pair-input"><div class="cash-control low"><label for="t-basic">Low margin product (₹)</label>
+      <input id="t-basic" type="text" data-inr inputmode="numeric" value="0">
+      <input type="range" aria-label="Low margin product slider" min="0" max="6000000" data-max="6000000" step="1000" data-slide="t-basic" value="0"></div><div class="cash-control high"><label for="t-advanced">High margin product (₹)</label>
+      <input id="t-advanced" type="text" data-inr inputmode="numeric" value="0">
+      <input type="range" aria-label="High margin product slider" min="0" max="6000000" data-max="6000000" step="1000" data-slide="t-advanced" value="0"></div></div></div></details><details class="fold " data-conditions="team"><summary><span>Conditions<small data-fold-note></small></span></summary><div class="fold-body"><div data-checks-team></div></div></details><details class="price-check" data-price="t-" >
+    <summary><span>Check selling prices<small data-price-label></small></span></summary>
+    <div class="price-body">
+    <p class="msp-note"><b>MSP (minimum selling price)</b> is the lowest price the company sets for a product. This checks how much of MSP the goods were sold at.</p>
+    <label>How will you enter the selling price?
+      <select id="t-pricing"><option value="quick" selected>As a % of MSP</option><option value="detail" >From this month’s bills</option></select>
+    </label>
+    <div id="t-quick" >
+      <label>Price as % of MSP
+        <input type="number" min="0" step="any" inputmode="decimal" id="t-msp" value="100">
+      </label>
+      
+      <p>Example: goods worth ₹20,00,000 at MSP, sold for ₹19,00,000, were sold at 95% of MSP. Enter 100 if sold at MSP.</p>
+      <p>Use the price after contractor points.</p>
+      
+    </div>
+    <div id="t-detail" hidden class="bill-inputs">
+      <p>Use all bills issued this month, even if customers haven’t paid yet. Enter amounts in rupees.</p>
+      <label >What did you bill customers?<input type="text" data-inr inputmode="numeric" id="t-invoice" value="0"><small>Enter the total after discounts, before subtracting the cost of contractor points.</small></label>
+      <label >What is the MSP total for these goods?<input type="text" data-inr inputmode="numeric" id="t-floor" value="0"><small>Multiply each product’s MSP by the quantity sold. Add the amounts together.</small></label>
+      <label hidden>Cost of points included by the company<input type="text" data-inr inputmode="numeric" id="t-standard" value="0"><small>Enter the rupee cost of the usual contractor offer.</small></label>
+      <label >Extra contractor points in rupees<input type="text" data-inr inputmode="numeric" id="t-extra" value="0"><small>Enter only the cost of points you offered beyond the company’s usual offer. Use 0 for none.</small></label>
+      <p>The company covers the usual contractor points. If you offer ₹20 in extra points on a ₹410 sale, we count ₹390.</p>
+      <div data-bill-summary></div>
+    </div>
+    <div class="price-effect" data-price-effect></div>
+    </div>
+  </details><details class="fold calc-callout" id="t-formula"><summary><span>How your team bonus works<small data-fold-note></small></span></summary><div class="fold-body" data-math></div></details></div>
+  </section></div>
+    <details class="card sim-rates"><summary><span>Bonus table <small>Rates by product and slab</small></span></summary><div data-rates-body><section class="rate-card zone-self">
+    <header class="rate-head"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M12 3a4 4 0 1 0 .01 0"/></svg><h3>Personal bonus</h3><span>Target <b>₹15,00,000</b></span></header>
+    <table data-rates="personal" aria-label="Personal bonus rates">
+      <caption>Personal bonus per ₹1 lakh collected</caption>
+      <thead><tr><th scope="col">Slab</th><th scope="col" class="num">Low margin</th><th scope="col" class="num">High margin</th></tr></thead>
+      <tbody><tr><th scope="row"><b>80%–100%</b><small>₹12,00,001 – ₹15,00,000</small></th><td class="num" title="0.5%"><b>₹500</b></td><td class="num" title="0.75%"><b>₹750</b></td></tr><tr><th scope="row"><b>100%–140%</b><small>₹15,00,001 – ₹21,00,000</small></th><td class="num" title="1%"><b>₹1,000</b></td><td class="num" title="1.5%"><b>₹1,500</b></td></tr><tr><th scope="row"><b>140%+</b><small>Above ₹21,00,000</small></th><td class="num" title="3.5%"><b>₹3,500</b></td><td class="num" title="5.25%"><b>₹5,250</b></td></tr></tbody>
+    </table>
+    <p class="rate-basis">No bonus on the first 80% of target.</p>
+  </section><section class="rate-card zone-team">
+    <header class="rate-head"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M9 3a4 4 0 1 0 .01 0M16 4a4 4 0 0 1 0 7M18 14q4 1 4 6"/></svg><h3>Team bonus</h3><span>Target <b>₹30,00,000</b></span></header>
+    <table data-rates="team" aria-label="Team bonus rates">
+      <caption>What the whole team earns per ₹1 lakh. Your cut is 25%.</caption>
+      <thead><tr><th scope="col">Slab</th><th scope="col" class="num">Low margin</th><th scope="col" class="num">High margin</th></tr></thead>
+      <tbody><tr><th scope="row"><b>80%–100%</b><small>₹24,00,001 – ₹30,00,000</small></th><td class="num" title="0.5%"><b>₹500</b></td><td class="num" title="0.75%"><b>₹750</b></td></tr><tr><th scope="row"><b>100%–140%</b><small>₹30,00,001 – ₹42,00,000</small></th><td class="num" title="1%"><b>₹1,000</b></td><td class="num" title="1.5%"><b>₹1,500</b></td></tr><tr><th scope="row"><b>140%+</b><small>Above ₹42,00,000</small></th><td class="num" title="3.5%"><b>₹3,500</b></td><td class="num" title="5.25%"><b>₹5,250</b></td></tr></tbody>
+    </table>
+    <p class="rate-basis">No bonus on the first 80% of target.</p>
+  </section></div></details>
+    <details class="card plan-rules"><summary><span>Example, price rules and terms</span></summary>
+      <section class="worked zone-self"><h2>Example personal bonus</h2>
+        <p>₹15,00,000 from low margin products + ₹6,00,000 from high margin products = <b>₹21,00,000</b> collected, at MSP.</p>
+        <div class="sim-breakdown">
+    <p class="sb-mix">29% of the cash is high margin, and every slab uses this mix.</p>
+    <table data-slab-table aria-label="Personal bonus by slab">
+      <thead><tr><th scope="col">Slab<small>% of target</small></th><th scope="col">Cash in slab</th><th scope="col">Per ₹1 lakh</th><th scope="col">Bonus</th></tr></thead>
+      <tbody><tr class="sb-none"><td>Up to 80%</td><td>₹12,00,000</td><td>No bonus</td><td>₹0</td></tr><tr><td colspan="4"><details data-slab="80">
+      <summary aria-label="80%–100% of target, ₹3,00,000 cash collected, ₹1,714 bonus. Show low and high margin split">
+        <span>80%–100%</span><span>₹3,00,000</span><span>₹571</span><b>₹1,714</b>
+      </summary>
+      <table class="sb-detail" data-slab-products aria-label="Product split for 80%–100% of target">
+        <thead><tr><th scope="col">Product</th><th scope="col">Cash</th><th scope="col">Per ₹1 lakh</th><th scope="col">Bonus</th></tr></thead>
+        <tbody><tr><th scope="row">Low margin</th><td>₹2,14,286</td><td>₹500</td><td>₹1,071</td></tr><tr><th scope="row">High margin</th><td>₹85,714</td><td>₹750</td><td>₹643</td></tr></tbody>
+      </table>
+    </details></td></tr><tr><td colspan="4"><details data-slab="100" class="sb-here">
+      <summary aria-label="100%–140% of target, ₹6,00,000 cash collected, ₹6,857 bonus. Show low and high margin split">
+        <span>100%–140%<em>You are here</em></span><span>₹6,00,000</span><span>₹1,143</span><b>₹6,857</b>
+      </summary>
+      <table class="sb-detail" data-slab-products aria-label="Product split for 100%–140% of target">
+        <thead><tr><th scope="col">Product</th><th scope="col">Cash</th><th scope="col">Per ₹1 lakh</th><th scope="col">Bonus</th></tr></thead>
+        <tbody><tr><th scope="row">Low margin</th><td>₹4,28,571</td><td>₹1,000</td><td>₹4,286</td></tr><tr><th scope="row">High margin</th><td>₹1,71,429</td><td>₹1,500</td><td>₹2,571</td></tr></tbody>
+      </table>
+    </details></td></tr><tr class="sb-ahead"><td>Above 140%</td><td>Not reached</td><td>₹4,000</td><td>₹0</td></tr></tbody>
+    </table>
+    
+    
+    <div class="sb-line" data-final-bonus><span>Personal bonus</span><b>₹8,571</b></div>
+    
+  </div></section>
+      <section><h2>How selling prices affect your bonus</h2>
+        <p>We compare this month’s bills with the company’s minimum selling price (MSP) for those goods. Higher prices on some sales can cover lower prices on others.</p>
+        <p>The company covers the usual contractor points. If you offer ₹20 in extra points on a ₹410 sale, we count ₹390.</p><p>For every 1% below MSP, the bonus drops by 10%. For example, if prices average 2% below MSP, a ₹10,000 bonus becomes ₹8,000.</p>
+        </section>
+      <section class="terms"><h2>Plan terms</h2><p>Illustrative example only. Your manager will check the payments and bills before confirming your bonus.</p>
+        <p class="hint">Effective 1 Dec 2026. Slabs are shown rounded. We use exact amounts before rounding each bonus to the nearest rupee.</p></section>
+    </details>
+    </div></main><script>function simFormat(){
+  const rounded=n=>{const scale=Math.abs(n)<1?10:1;return Math.sign(n)*Math.round(Math.abs(n)*scale)/scale}
+  const pct=n=>n&&Math.abs(n)<.05?(n<0?'−':'')+'<0.1%':rounded(n)+'%'
+  // Progress never rounds up: 79.6% of target has not reached the 80% slab.
+  const reachedPct=n=>n&&n<1?pct(n):Math.floor(n+1e-9)+'%'
+  const perLakh=n=>'₹'+(n*1000).toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100000)%100?2:0,maximumFractionDigits:2})
+  return {rounded,pct,reachedPct,perLakh}
+}
+function simProblem(x){
+  if(![x.basic,x.advanced].every(Number.isFinite))return {title:'Enter whole rupees, for example 6,00,000',bonus:'Check amounts'}
+  if(x.pricing==='detail'&&!(x.floor>0))return {title:'Enter your bill totals under Check selling prices',bonus:'Add bills'}
+  return {title:'Look at your entries under Check selling prices',bonus:'Check amounts'}
+}
+function simMoney(n){return (Math.round(n)<0?'−':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN')}
+function simMix(band,x){return x.basic+x.advanced?(band.basic*x.basic+band.advanced*x.advanced)/(x.basic+x.advanced):band.basic}
+function simMeter(r,x,pct){
+  if(!r.enabled||!(x.target>0)||!r.bands.length)return ''
+  const reached=(x.basic+x.advanced)/x.target*100
+  const top=r.bands[r.bands.length-1].from
+  const max=Math.max(top*1.2,110,Math.min(reached*1.05,top*2))
+  const at=p=>+Math.min(100,p/max*100).toFixed(2)
+  const zones=r.bands.map((b,i)=>{
+    const to=r.bands[i+1]?r.bands[i+1].from:max
+    return `<span class="meter-zone" data-step="${Math.min(i+1,3)}" style="left:${at(b.from)}%;width:${+(at(to)-at(b.from)).toFixed(2)}%"></span>`
+  }).join('')
+  const marks=[...new Set([...r.bands.map(b=>b.from),100])].filter(m=>m>0).sort((a,b)=>a-b)
+  // Labels closer than a tenth of the track would collide. The target label always stays.
+  const labels=[]
+  for(const m of marks){
+    if(m!==100&&(Math.abs(at(m)-at(100))<10||(labels.length&&at(m)-at(labels[labels.length-1])<10)))continue
+    labels.push(m)
+  }
+  return `<div class="meter" aria-hidden="true">
+    <div class="meter-track">${zones}<span class="meter-fill" style="width:${at(reached)}%"></span>${marks.map(m=>`<span class="meter-mark${m===100?' meter-goal':''}" style="left:${at(m)}%"></span>`).join('')}</div>
+    <div class="meter-labels">${labels.map(m=>`<span${m===100?' class="meter-goal"':''} style="left:${at(m)}%">${m===100?'Target':pct(m)}</span>`).join('')}</div>
+  </div>`
+}
+function simHighGap(r,x){
+  const f=r.min/100,total=x.basic+x.advanced
+  const need=r.proportional&&f<1&&total?Math.min(x.target*f,x.basic*f/(1-f)):x.target*f
+  return Math.max(1,Math.ceil(need-x.advanced-1e-8))
+}
+function simNextStep(r,x,y,team,met,pct){
+  if(!r.enabled||y.invalid||!(x.target>0)||!r.bands.length)return null
+  const target=x.target,total=x.basic+x.advanced,at=b=>target*b.from/100
+  const perLakh=b=>(total?'':'at least ')+simMoney((total?simMix(b,x):Math.min(b.basic,b.advanced))*1000*y.retained/100*r.shareFactor)
+  const collect=team?'Your team needs':'Collect'
+  const lakh=team?'₹1 lakh they collect adds':'₹1 lakh adds'
+  const toCut=team?' to your cut':''
+  // What the stated rate depends on is said beside it.
+  const basis=total?` at ${team?'the team’s':'your'} current product mix${y.retained<100?' and selling price':''}.`:'.'
+  // High margin needed once collections reach a total. It moves with the total only under the proportional rule.
+  const highAt=sum=>Math.max(0,Math.ceil(r.min/100*(r.proportional?Math.min(sum,target):target)-x.advanced-1e-8))
+  const ofIt=high=>high?`, at least ${simMoney(high)} of it high margin`:''
+  const addHigh=detail=>({tone:'stop',title:`${team?'Your team needs':'Add'} ${simMoney(simHighGap(r,x))} more high margin products`,detail})
+  if(r.needsTarget&&!met)return {tone:'stop',title:'Meet your own target first',detail:'The team bonus is paid only after that.'}
+  if(!r.shareFactor)return {tone:'stop',title:'Your cut of the team bonus is 0%',detail:''}
+  if(!y.retained&&!y.bonus)return {tone:'stop',title:'Selling below MSP has reduced this bonus to ₹0',detail:''}
+  const bands=r.bands,start=at(bands[0])
+  if(total<=start){
+    const more=Math.floor(start-total)+1
+    if(x.advanced<y.minimum&&simHighGap(r,x)>=more)return addHigh('That also takes collections past the starting point.')
+    const high=highAt(total+more)
+    return {title:`${collect} ${simMoney(more)} more${high?ofIt(high):' to start earning'}`,detail:`Then each ${lakh} ${perLakh(bands[0])}${toCut}${basis}`}
+  }
+  if(x.advanced<y.minimum)return addHigh('Without it this bonus is ₹0.')
+  // Collections sitting exactly on a slab line still belong to the slab below, as in the table.
+  const next=bands.find(b=>at(b)>=total)
+  if(next){
+    const rates=`${perLakh(next)}${toCut} instead of ${perLakh(bands[bands.indexOf(next)-1])}${basis}`
+    if(at(next)-total<1)return {title:`${team?'Your team is':'You are'} at ${pct(next.from)} of target`,detail:`Every further ${lakh} ${rates}`}
+    const more=Math.floor(at(next)-total)+1
+    return {title:`${collect} ${simMoney(more)} more to reach the ${pct(next.from)} slab${ofIt(highAt(total+more))}`,detail:`Then each ${lakh} ${rates}`}
+  }
+  return {tone:'top',title:team?'Your team is in the top slab':'You are in the top slab',detail:`Every further ${lakh} ${perLakh(bands[bands.length-1])}${toCut}${basis}`}
+}
+function simConditions(r,x,y,team,met,pct){
+  if(!r.enabled||y.invalid||!(x.target>0)||!r.bands.length)return []
+  const total=x.basic+x.advanced,start=x.target*r.bands[0].from/100
+  const row=(key,ok,title,detail)=>({key,ok,title,detail})
+  const floor=r.msp.required-r.msp.tolerance
+  const label=floor===100?'MSP':pct(floor)+' of MSP'
+  // At or above the required price, anything below 100% is the plan's own limit, not a price deduction.
+  const capped=y.msp>=floor&&y.retained<100
+  const kept=y.retained>=100||capped
+  const highShort=x.advanced<y.minimum
+  const highDetail=!r.proportional?`${simMoney(x.advanced)} collected. Needs ${simMoney(Math.ceil(y.minimum))} or more.`:
+    !total?`At least ${pct(r.min)} of what you collect must be high margin.`:
+    highShort?`${simMoney(x.advanced)} collected. Must be ${pct(r.min)} of everything collected: add ${simMoney(simHighGap(r,x))}.`:
+    `${simMoney(x.advanced)} collected. Needs ${simMoney(Math.ceil(y.minimum))} or more (${pct(r.min)} of collections).`
+  const before=Math.round(y.gross*r.shareFactor)
+  const sold=Math.abs(y.msp-Math.round(y.msp))<.001?pct(y.msp)+' of MSP':'Below MSP on average'
+  const price=capped?`At ${label} or above: no price deduction. This plan pays ${pct(y.retained)} of the bonus at most`:
+    kept?(y.msp>=floor?`At ${label} or above: no deduction`:'This price does not reduce your bonus'):
+    y.eligible&&before>0?`${sold}: reduces the bonus from ${simMoney(before)} to ${simMoney(y.total)}`:`${sold}: bonus reduced by ${pct(100-y.retained)}`
+  return [
+    row('start',total>start,`Cash collected above ${pct(r.bands[0].from)} of target`,`${simMoney(total)} collected. Needs more than ${simMoney(start)}.`),
+    r.min&&row('minimum',total>0&&!highShort,'High margin product collections',highDetail),
+    row('price',kept,'Selling price',price+(y.bonus?` · +${simMoney(y.bonus)} for higher prices`:'')),
+    r.needsTarget&&row('personal',met,'Your own target','The team bonus needs your personal target.')
+  ].filter(Boolean)
+}
+function simChecks(rows){
+  if(!rows.length)return ''
+  return `<ul class="checks">${rows.map(({key,ok,title,detail})=>`<li data-check="${key}" class="check${ok?'':' sb-miss'}">
+    <i aria-hidden="true">${ok?'✓':'!'}</i><span><b>${title}</b><span>${detail}</span></span><em>${ok?'Achieved':'Not achieved'}</em></li>`).join('')}</ul>`
+}
+function simBreakdown(r,x,y,team,met,{pct}){
+  const total=x.basic+x.advanced,target=x.target,share=r.shareFactor
+  const title=team?'Team bonus':'Personal bonus'
+  const high=total?x.advanced/total:0
+  // Blended rates read as whole rupees. A product's own rate is shown exactly, as in the bonus table.
+  const rate=percent=>simMoney(percent*1000)
+  const exact=percent=>'₹'+(percent*1000).toLocaleString('en-IN',{minimumFractionDigits:Math.round(percent*100000)%100?2:0,maximumFractionDigits:2})
+  const first=r.bands[0].from
+  const rows=first>0?[`<tr class="sb-none"><td>Up to ${pct(first)}</td><td>${simMoney(Math.min(total,target*first/100))}</td><td>No bonus</td><td>₹0</td></tr>`]:[]
+  let shown=0,splitOff=false
+  y.lines.forEach((line,i)=>{
+    const band=r.bands[i],next=r.bands[i+1]
+    const range=line.to===null?`Above ${pct(line.from)}`:`${pct(line.from)}–${pct(line.to)}`
+    const here=total>target*band.from/100&&(!next||total<=target*next.from/100)
+    const label=range+(here?'<em>You are here</em>':'')
+    if(!line.amount){rows.push(`<tr class="sb-ahead"><td>${label}</td><td>Not reached</td><td>${rate(simMix(band,x))}</td><td>₹0</td></tr>`);return}
+    const pay=y.eligible?line.pay:0
+    shown+=Math.round(pay)
+    if(y.eligible&&Math.round(line.amount*(1-high)*band.basic/100)+Math.round(line.amount*high*band.advanced/100)!==Math.round(pay))splitOff=true
+    const split=[['Low margin','basic',1-high],['High margin','advanced',high]].map(([name,key,fraction])=>{
+      const amount=line.amount*fraction
+      return `<tr><th scope="row">${name}</th><td>${simMoney(amount)}</td><td>${exact(band[key])}</td><td>${simMoney(y.eligible?amount*band[key]/100:0)}</td></tr>`
+    }).join('')
+    rows.push(`<tr><td colspan="4"><details data-slab="${line.from}"${here?' class="sb-here"':''}>
+      <summary aria-label="${range} of target, ${simMoney(line.amount)} cash collected, ${simMoney(pay)} bonus. Show low and high margin split">
+        <span>${label}</span><span>${simMoney(line.amount)}</span><span>${rate(simMix(band,x))}</span><b>${simMoney(pay)}</b>
+      </summary>
+      <table class="sb-detail" data-slab-products aria-label="Product split for ${range} of target">
+        <thead><tr><th scope="col">Product</th><th scope="col">Cash</th><th scope="col">Per ₹1 lakh</th><th scope="col">Bonus</th></tr></thead>
+        <tbody>${split}</tbody>
+      </table>
+    </details></td></tr>`)
+  })
+  const line=(key,label,amount)=>`<div class="sb-line" data-${key}><span>${label}</span><b>${amount}</b></div>`
+  const lost=-y.adjustment,pool=y.gross+y.adjustment
+  const rounding=y.eligible&&(splitOff||shown-Math.round(lost)+(team?0:Math.round(y.bonus))!==(team?Math.round(pool):y.total))
+  const capped=y.msp>=r.msp.required-r.msp.tolerance
+  const extra=y.bonus?line('price-extra','Extra for higher prices','+'+simMoney(y.bonus)):''
+  const term=(label,value,cls='')=>`<span${cls}><small>${label}</small><b>${value}</b></span>`
+  const exactCut=Math.round(Math.round(pool)*share)===y.total-Math.round(y.bonus)
+  const equation=`<div class="sb-equation" data-manager-share>
+      ${term('Team earns',simMoney(pool))}<i>×</i>${term('Your cut',pct(share*100))}<i>${exactCut?'=':'≈'}</i>
+      ${term(y.bonus?'Your cut of slabs':title,simMoney(y.bonus?y.total-y.bonus:y.total),y.bonus?' class="sb-result"':' class="sb-result" data-final-bonus')}
+    </div>`
+  const result=team&&y.eligible?equation+(y.bonus?extra+line('final-bonus',title,simMoney(y.total)):''):
+    extra+line('final-bonus',title,simMoney(y.total))
+  const before=y.eligible&&y.retained<100?'<small>before deduction</small>':''
+  return `<div class="sim-breakdown">
+    <p class="sb-mix">${team?'These are the whole team’s earnings. Your cut comes at the end. ':''}${pct(high*100)} of the cash is high margin, and every slab uses this mix.</p>
+    <table data-slab-table aria-label="${title} by slab">
+      <thead><tr><th scope="col">Slab<small>% of target</small></th><th scope="col">Cash in slab</th><th scope="col">${team?'Team rate<small>per ₹1 lakh</small>':'Per ₹1 lakh'}${before}</th><th scope="col">${team?'Team earns':'Bonus'}</th></tr></thead>
+      <tbody>${rows.join('')}</tbody>
+    </table>
+    ${y.eligible?'':'<p class="sb-note">No slab pays until the conditions marked Not achieved are done.</p>'}
+    ${y.eligible&&Math.round(lost)>0?line('price-cut',capped?`Plan limit: ${pct(y.retained)} of the bonus is paid`:`Deducted for selling below MSP (${pct(100-y.retained)})`,'−'+simMoney(lost)):''}
+    ${result}
+    ${rounding?'<p class="sb-note">Rows are rounded to whole rupees. The result uses exact amounts.</p>':''}
+  </div>`
+}
+function simHero({label,total,totalId,parts,note}){
+  return `<div class="hero-total"><span>${label}</span><strong${totalId?` id="${totalId}"`:''}>${total}</strong></div>
+    <div class="hero-parts">${parts.map((part,i)=>`${i?'<b aria-hidden="true">+</b>':''}<button type="button" class="hero-part part-${part.key==='team'?'team':'self'}" data-jump="${part.key}">${part.icon}<span>${part.name}</span><strong>${part.value}</strong></button>`).join('')}</div>${note?`<p class="hero-note">${note}</p>`:''}`
+}
+function simCardUpdate(root,key,{rule,x,result,team,met,inUse,bonus}){
+  const q=selector=>root.querySelector(selector),{pct,reachedPct}=simFormat()
+  const total=inUse?x.basic+x.advanced:0,known=Number.isFinite(total)
+  const hasTarget=inUse&&x.target>0
+  q(`[data-target-${key}]`).textContent=hasTarget?simMoney(x.target):'—'
+  q(`[data-sum-${key}]`).textContent=inUse&&known?simMoney(total):'—'
+  q(`[data-reached-${key}]`).textContent=hasTarget&&known?reachedPct(total/x.target*100):''
+  q(`[data-targets="${key}"]`).hidden=!hasTarget
+  q(`[data-zone-total="${key}"]`).textContent=bonus
+  q(`[data-meter-${key}]`).innerHTML=hasTarget&&known?simMeter(rule,x,pct):''
+  // A figure that cannot be worked out says why here, where it is always in view.
+  const step=!hasTarget?null:result.invalid||!known?{tone:'stop',title:simProblem(x).title,detail:''}:simNextStep(rule,x,result,team,met,pct)
+  const next=q(`[data-next-${key}]`)
+  next.hidden=!step
+  next.className='next-step'+(step&&step.tone?' is-'+step.tone:'')
+  next.innerHTML=step?`<i aria-hidden="true">${step.tone==='stop'?'!':step.tone==='top'?'✓':'↑'}</i><b>${step.title.replace(/₹[\d,]+/g,'<em>$&</em>')}</b>${step.detail?`<span>${step.detail}</span>`:''}`:''
+
+  const rows=hasTarget&&known?simConditions(rule,x,result,team,met,pct):[]
+  const conditions=q(`[data-conditions="${key}"]`)
+  conditions.hidden=!rows.length
+  conditions.querySelector(`[data-checks-${key}]`).innerHTML=simChecks(rows)
+  // A missed condition is named on the closed row, so nothing that costs money is hidden.
+  const missed=rows.filter(row=>!row.ok),note=conditions.querySelector('[data-fold-note]')
+  note.textContent=!rows.length?'':!total?'Checked once amounts are entered':!missed.length?'✓ All achieved':
+    missed.length===1?`Not achieved: ${missed[0].title}. ${missed[0].detail}`:`Not achieved: ${missed.map(row=>row.title).join(', ')}`
+  note.className=!total?'':missed.length?'is-miss':'is-ok'
+
+  const amounts=q(`[data-amounts="${key}"] [data-fold-note]`)
+  if(amounts)amounts.textContent=!known?'Check amounts':total?`${simMoney(x.basic)} low + ${simMoney(x.advanced)} high margin`:'Not entered yet'
+}
+function simRateCard(r,x,team,{asPercent=false,icon=''}={}){
+  if(!r.enabled)return ''
+  const {rounded,pct,perLakh}=simFormat()
+  const title=team?'Team bonus':'Personal bonus'
+  const cell=rate=>{
+    const text=asPercent?((Math.abs(rounded(rate)-rate)>1e-8?'≈ ':'')+pct(rate)):perLakh(rate)
+    return `<td class="num" title="${Number(rate.toFixed(6))}%"><b>${text}</b></td>`
+  }
+  const total=x.basic+x.advanced,hasTarget=x.target>0
+  const rows=r.bands.map((band,i)=>{
+    const next=r.bands[i+1],from=x.target*band.from/100,to=next?x.target*next.from/100:Infinity
+    const share=next?`${pct(band.from)}–${pct(next.from)}`:`${pct(band.from)}+`
+    const range=!hasTarget?'':!next?`Above ${simMoney(Math.floor(from))}`:`${simMoney(Math.floor(from)+1)} – ${simMoney(Math.floor(to))}`
+    const current=hasTarget&&total>from&&total<=to
+    return `<tr${current?' class="current-slab"':''}><th scope="row"><b>${share}</b><small>${range}</small>${current?'<em>You are here</em>':''}</th>${cell(band.basic)}${cell(band.advanced)}</tr>`
+  }).join('')
+  const caption=team?`${asPercent?'The whole team’s rate':'What the whole team earns per ₹1 lakh'}. Your cut is ${pct(r.shareFactor*100)}.`:
+    `${title} ${asPercent?'rate on cash collected':'per ₹1 lakh collected'}`
+  return `<section class="rate-card ${team?'zone-team':'zone-self'}">
+    <header class="rate-head">${icon}<h3>${title}</h3>${hasTarget?`<span>Target <b>${simMoney(x.target)}</b></span>`:''}</header>
+    <table data-rates="${team?'team':'personal'}" aria-label="${title} rates">
+      <caption>${caption}</caption>
+      <thead><tr><th scope="col">Slab</th><th scope="col" class="num">Low margin</th><th scope="col" class="num">High margin</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="rate-basis">${r.bands[0].from?`No bonus on the first ${pct(r.bands[0].from)} of target.`:''}</p>
+  </section>`
+}
+function rupeeFields(){
+  const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-IN',{maximumFractionDigits:0}):''
+  function read(text){
+    const raw=String(text).replace(/^\s*₹?\s*/,'').replace(/,/g,'').trim()
+    return /^\d+$/.test(raw)&&Number(raw)<=999999999999?Number(raw):NaN
+  }
+  document.addEventListener('input',event=>{
+    const el=event.target
+    if(!el.matches('input[data-inr]')||event.isComposing)return
+    const value=el.value, caret=el.selectionStart??value.length
+    const n=read(value)
+    const invalid=(value!==''&&!Number.isFinite(n))||(el.required&&!(n>0))
+    el.setCustomValidity(invalid?'Enter a valid amount in whole rupees.':'')
+    if(invalid||!value)return
+    const after=value.slice(caret).replace(/\D/g,'').length
+    el.value=fmt(n)
+    let i=el.value.length,count=0
+    while(i>0&&count<after)if(/\d/.test(el.value[--i]))count++
+    el.setSelectionRange(i,i)
+  },true)
+  document.addEventListener('keydown',ev=>{
+    const el=ev.target
+    if(!el.matches('input[data-inr]')||el.selectionStart!==el.selectionEnd)return
+    const i=el.selectionStart
+    if(ev.key==='Backspace'&&el.value[i-1]===',')el.setSelectionRange(i-1,i-1)
+    if(ev.key==='Delete'&&el.value[i]===',')el.setSelectionRange(i+1,i+1)
+  },true)
+  return {fmt,read}
+}
+function makeCore() {
+  const finite = n => typeof n === 'number' && Number.isFinite(n);
+  function retention(c, a) {
+    if (!finite(a)) return 0;
+    return Math.max(c.min, Math.min(c.max, 100 - Math.max(0, c.required - c.tolerance - a) * c.penalty));
+  }
+  function calc(r, input, personalTargetMet = true) {
+    const empty = {total:0,gross:0,bonus:0,adjustment:0,retained:0,achievement:0,msp:0,collections:0,minimum:0,eligible:false,reason:'',lines:[],invalid:''};
+    const fail = msg => ({...empty,invalid:msg,reason:msg});
+    if (!r || !input) return fail('Missing calculation inputs.');
+    const {target,basic,advanced} = input;
+    if (![target,basic,advanced].every(finite) || target <= 0 || basic < 0 || advanced < 0) return fail('Enter a positive target and non-negative collections.');
+    const collections = basic + advanced;
+    if (!finite(collections)) return fail('Collections are too large.');
+    const minimum = r.min * (r.proportional ? Math.min(collections,target) : target) / 100;
+    let achievement, surplus = 0;
+    if (input.pricing === 'detail') {
+      const vals = [input.invoice,input.floor,input.standard,input.extra];
+      if (!vals.every(finite) || vals.some(x => x < 0) || input.floor <= 0) return fail('Enter a total above ₹0 for the goods at MSP. Check that the bill and points amounts are zero or more.');
+      const numerator = input.invoice - (r.msp.deductStandard ? input.standard : 0) - (r.msp.deductExtra ? input.extra : 0);
+      achievement = numerator / input.floor * 100;
+      surplus = Math.max(0,numerator - input.floor * r.msp.required / 100);
+    } else if (input.pricing === 'quick' && finite(input.msp) && input.msp >= 0) {
+      achievement = input.msp;
+    } else return fail('Enter a price percentage or use the amounts from this month’s bills.');
+    const retained = retention(r.msp,achievement);
+    let gross = 0;
+    const lines = r.bands.map((b,i) => {
+      const next = r.bands[i+1];
+      const amount = Math.max(0,Math.min(collections,next ? next.from * target / 100 : Infinity) - b.from * target / 100);
+      const rate = collections ? (b.basic * basic + b.advanced * advanced) / collections : 0;
+      const pay = amount * rate / 100;
+      gross += pay;
+      return {from:b.from,to:next ? next.from : null,amount,rate,pay};
+    });
+    const eligible = !!r.enabled && advanced >= minimum && (!r.needsTarget || personalTargetMet);
+    let reason = '';
+    if (!r.enabled) reason = 'This bonus is turned off.';
+    else if (r.needsTarget && !personalTargetMet) reason = 'Meet the personal target to qualify for team pay.';
+    else if (advanced < minimum) reason = 'Too little was collected from high margin products to qualify.';
+    else if (!collections) reason = 'Enter collections to see earnings.';
+    else if (!gross && !(surplus && r.msp.share)) reason = 'Collect more than the amount where the first slab starts.';
+    else if (!retained && !(surplus && r.msp.share)) reason = 'Selling prices reduce this bonus to ₹0.';
+    const adjustment = gross * (retained / 100 - 1);
+    const bonus = eligible && gross>0 ? surplus * r.msp.share / 100 * r.shareFactor : 0;
+    const payable=(gross + adjustment) * r.shareFactor + bonus;
+    const total = eligible ? Math.round(payable + Number.EPSILON * Math.max(1,payable) * 4) : 0;
+    return {total,gross,bonus,adjustment,retained,achievement:100*collections/target,msp:achievement,collections,minimum,eligible,reason,lines,invalid:''};
+  }
+  function solve(r,input,desired,advancedShare) {
+    if (!finite(desired) || desired < 0 || !finite(advancedShare) || advancedShare < 0 || advancedShare > 100) return null;
+    const at = n => calc(r,{...input,basic:n*(1-advancedShare/100),advanced:n*advancedShare/100});
+    if (at(0).invalid) return null;
+    if (desired === 0) return 0;
+    let high = 1;
+    while (high < Number.MAX_SAFE_INTEGER && at(high).total < desired) high = Math.min(Number.MAX_SAFE_INTEGER, high * 2);
+    if (at(high).total < desired) return null;
+    let low = 0;
+    while (low < high) { const mid = low + Math.floor((high-low)/2); if (at(mid).total >= desired) high = mid; else low = mid + 1; }
+    return low;
+  }
+  return {calc,retention,solve};
+}
+function bonusGuide(formatPercent){
+  const fmt=(amount,digits=0)=>Number(amount).toLocaleString('en-IN',{maximumFractionDigits:digits})
+  const rs=n=>'₹'+fmt(n), pct=formatPercent||(n=>fmt(n,3)+'%')
+  const start=(r,t)=>t*r.bands[0].from/100
+  function rule(r,t,team=false){
+    const first=start(r,t)
+    const subject=team?'The team must collect':'Collect'
+    const amount=rs(Math.ceil(t*r.min/100))
+    const condition=!r.min?'':r.proportional?
+      ` At least ${pct(r.min)} of that month’s collections must come from high margin products, up to a requirement of ${amount}.`:
+      ` At least ${amount} of the total must come from high margin products.`
+    return `${subject} more than ${rs(first)} in total.${condition}`
+  }
+  function progress(r,x,y,met=true,team=false){
+    if(y.invalid)return y.invalid
+    if(!r.enabled)return 'This plan does not pay a personal bonus.'
+    if(r.needsTarget&&!met)return 'The manager must meet the personal target before the team bonus can be paid.'
+    const first=start(r,x.target), collected=x.basic+x.advanced
+    if(!collected)return rule(r,x.target,team)
+    if(collected<=first||x.advanced<y.minimum){
+      const f=r.min/100
+      const need=r.proportional&&f<1?Math.min(x.target*f,x.basic*f/(1-f)):x.target*f
+      const add=Math.max(0,Math.ceil(need-x.advanced-1e-8))
+      const above=Math.max(0,Math.floor(first-collected)+1)
+      const who=team?'The team needs':'You need'
+      if(add>=above&&add>0)return `${who} ${rs(add)} more from high margin products if low margin product collections stay the same.`
+      if(r.proportional&&f>0){
+        return `${who} ${rs(above)} more in total, including at least ${rs(Math.max(0,Math.ceil(Math.min(collected+above,x.target)*f-x.advanced-1e-8)))} more from high margin products.`
+      }
+      return `${who} ${rs(above)} more to cross ${rs(first)}${add>0?', including '+rs(add)+' from high margin products':''}.`
+    }
+    if(!y.retained&&!y.bonus)return 'Selling below MSP reduces this bonus to ₹0 this month.'
+    if(!y.total)return 'The bonus rounds to ₹0 for these amounts.'
+    return `${rs(collected-first)} of ${rs(collected)} earns a bonus.`
+  }
+  function priceLabel(y){
+    if(y.invalid)return 'Check the selling price'
+    const gap=Number((y.msp-100).toFixed(3))
+    return gap===0?'At MSP':pct(Math.abs(gap))+(gap<0?' below':' above')+' MSP'
+  }
+  function under(m){
+    const floor=m.required-m.tolerance
+    return floor===100?'below MSP':'below '+pct(floor)+' of MSP'
+  }
+  function effect(r,y){
+    if(y.invalid)return y.invalid
+    if(!r.enabled)return ''
+    const floor=r.msp.required-r.msp.tolerance
+    const price=floor===100?'MSP':pct(floor)+' of MSP'
+    // At or above the required price, anything below 100% is the plan's own limit.
+    const capped=y.msp>=floor&&y.retained<100
+    const limit=`This plan pays ${pct(y.retained)} of the bonus at most`
+    const before=Math.round(y.gross*r.shareFactor)
+    if(y.eligible&&before>0){
+      const difference=y.total-before
+      if(difference){
+        const change=`from ${rs(before)} to ${rs(y.total)}.`
+        return difference>0?`Selling prices raise the bonus ${change}`:
+          capped?`${limit}, which takes it ${change}`:`Selling ${under(r.msp)} reduces the bonus ${change}`
+      }
+    }
+    if(capped)return `At ${price} or above: no price deduction. ${limit}.`
+    if(y.retained>=100)return y.msp>=floor?`At ${price} or above: no deduction.`:'This price does not reduce the bonus.'
+    return `Selling ${under(r.msp)} reduces the bonus by ${pct(100-y.retained)}.`
+  }
+  function points(m){
+    if(m.deductStandard&&m.deductExtra)return 'Subtract the cost of all contractor points from the billed amount.'
+    if(m.deductStandard)return 'Subtract only the cost of the contractor points included by the company.'
+    if(!m.deductExtra)return 'Contractor points do not affect your bonus.'
+    return 'The company covers the usual contractor points. If you offer ₹20 in extra points on a ₹410 sale, we count ₹390.'
+  }
+  function priceRule(m,retention){
+    const cut=m.required-m.tolerance
+    const example=Math.max(0,cut-2)
+    const sold=example===100?'MSP':pct(Math.abs(100-example))+(example>100?' above':' below')+' MSP'
+    const base=cut===100?'MSP':pct(cut)+' of MSP'
+    const line=m.penalty?`For every 1% below ${base}, the bonus drops by ${pct(m.penalty)}.`:'Lower prices do not reduce the bonus.'
+    return `${line} For example, if prices average ${sold}, a ₹10,000 bonus becomes ${rs(100*retention({...m,max:100},example))}.`
+  }
+  function billSummary(x,r,y){
+    if(y.invalid||x.pricing!=='detail')return ''
+    const cost=(r.msp.deductStandard?x.standard:0)+(r.msp.deductExtra?x.extra:0)
+    const diff=Math.round(x.invoice-cost-x.floor)
+    return (cost?rs(x.invoice)+' billed − '+rs(cost)+' in points = '+(x.invoice<cost?'−':'')+rs(Math.abs(x.invoice-cost))+'. ':'')+(diff?'That’s '+rs(Math.abs(diff))+(diff>0?' above':' below')+' MSP.':'The price matches MSP.')
+  }
+  return {rule,progress,effect,priceLabel,priceRule,points,billSummary,under}
+}
+(function employeeRuntime(config) {
+    const core=makeCore(),INR=rupeeFields(),{pct}=simFormat(),guide=bonusGuide(pct)
+    const byId=id=>document.getElementById(id),root=document.querySelector('.sim-page')
+    const sides=[['own','p-',config.personalRules,config.personalTarget],['team','t-',config.teamRules,config.teamTarget]].filter(side=>byId(side[1]+'pricing'))
+    function read(prefix) {
+      const data={pricing:byId(prefix+'pricing').value}
+      for(const k of ['basic','advanced','invoice','floor','extra','standard','msp']){
+        const el=byId(prefix+k)
+        data[k]=el.value===''&&k!=='msp'?0:k==='msp'?el.valueAsNumber:INR.read(el.value)
+      }
+      return data
+    }
+    function update(){
+      const own=byId('p-pricing')?read('p-'):null
+      const met=own?own.basic+own.advanced>=config.personalTarget:true
+      const results={}
+      let rates=''
+      for(const [key,prefix,rules,target] of sides){
+        const team=key==='team',x={...read(prefix),target},targetMet=team?met:true
+        const result=core.calc(rules,x,targetMet)
+        results[key]=result
+        byId(prefix+'quick').hidden=x.pricing==='detail'
+        byId(prefix+'detail').hidden=x.pricing==='quick'
+        const known=Number.isFinite(x.basic+x.advanced)
+        const bonus=result.invalid?simProblem(x).bonus:rules.enabled?simMoney(result.total):'Off'
+        simCardUpdate(root,key,{rule:rules,x,result,team,met:targetMet,inUse:true,bonus})
+        const panel=byId(prefix+'pricing').closest('details')
+        panel.querySelector('[data-price-label]').textContent=result.invalid&&known?guide.priceLabel(result):''
+        const effect=panel.querySelector('[data-price-effect]')
+        effect.textContent=known?guide.effect(rules,result):''
+        effect.classList.toggle('is-loss',!result.invalid&&rules.enabled&&result.retained<100&&result.msp<rules.msp.required-rules.msp.tolerance)
+        panel.querySelector('[data-bill-summary]').textContent=guide.billSummary(x,rules,result)
+        const working=byId(prefix+'formula').querySelector('[data-math]')
+        const opened=Array.from(working.querySelectorAll('details[data-slab][open]'),d=>d.dataset.slab)
+        working.innerHTML=result.invalid?'<p class="hint">'+simProblem(x).title+'.</p>':!rules.enabled?'<p class="hint">Your own sales do not earn a bonus.</p>':simBreakdown(rules,x,result,team,targetMet,{pct})
+        working.querySelectorAll('details[data-slab]').forEach(d=>{d.open=opened.includes(d.dataset.slab)})
+        const whole=known?x:{...x,basic:0,advanced:0}
+        rates+=simRateCard(rules,whole,team,{icon:config.icons[key]})
+      }
+      const broken=sides.find(side=>results[side[0]].invalid)
+      const total=broken?simProblem(read(broken[1])).bonus:simMoney(Object.values(results).reduce((sum,result)=>sum+result.total,0))
+      const parts=config.personalRules.enabled&&config.teamRules?[['own','Personal bonus'],['team','Team bonus']].map(([key,name])=>({key,name,icon:config.icons[key],value:results[key].invalid?'—':simMoney(results[key].total)})):[]
+      byId('hero').innerHTML=simHero({label:'Your estimated bonus',total,totalId:'total',parts})
+      root.querySelector('[data-rates-body]').innerHTML=rates
+    }
+    const fields=()=>[...document.querySelectorAll('.sim-pair input, .sim-pair select')]
+    // A value set by the page is valid, so it must not keep an earlier error's red border.
+    const put=(el,value)=>{el.value=value;if(el.setCustomValidity)el.setCustomValidity('')}
+    document.addEventListener('input',event=>{
+      const el=event.target
+      if(el.dataset.slide)put(byId(el.dataset.slide),INR.fmt(+el.value))
+      else{
+        const slider=el.id&&document.querySelector('[data-slide="'+el.id+'"]'),amount=slider?INR.read(el.value||'0'):NaN
+        if(slider&&Number.isFinite(amount)){if(amount>+slider.max)slider.max=amount;slider.value=amount}
+      }
+      update()
+    })
+    document.addEventListener('change',update)
+    document.addEventListener('click',event=>{
+      const jump=event.target.closest('[data-jump]')
+      if(jump)root.querySelector('[data-zone="'+jump.dataset.jump+'"]').scrollIntoView?.({block:'start'})
+    })
+    byId('print').onclick=()=>window.print()
+    byId('reset').onclick=()=>{
+      fields().forEach(el=>{
+        if(el.dataset.max)el.max=el.dataset.max
+        put(el,el.tagName==='SELECT'?'quick':el.defaultValue)
+      })
+      document.querySelectorAll('.price-check, .calc-callout').forEach(el=>el.open=false)
+      update()
+    }
+    byId('example').onclick=()=>{
+      const entered=fields().some(el=>el.value!==(el.tagName==='SELECT'?'quick':el.defaultValue))
+      if(entered&&!window.confirm('Replace the amounts you entered with an example?'))return
+      byId('reset').click()
+      const demo=config.example
+      const fill=(id,value)=>{
+        put(byId(id),INR.fmt(value))
+        const slider=document.querySelector('[data-slide="'+id+'"]')
+        slider.max=Math.max(+slider.max,value);slider.value=value
+      }
+      if(config.teamRules&&config.teamRules.needsTarget&&!config.personalRules.enabled)fill('p-basic',config.personalTarget)
+      fill(demo.prefix+'basic',demo.basic)
+      fill(demo.prefix+'advanced',demo.advanced)
+      if(config.teamExample){fill('t-basic',config.teamExample.basic);fill('t-advanced',config.teamExample.advanced)}
+      update()
+      const working=byId(demo.prefix+'formula')
+      working.closest('.sim-panel').querySelector('[data-amounts]').open=true
+      working.open=true
+      // No focus: it would raise the phone keyboard over the answer.
+    }
+    // Paper has nothing to click, so every fold is open while printing.
+    window.addEventListener('beforeprint',()=>{
+      for(const fold of document.querySelectorAll('details:not([open])')){fold.dataset.printOnly='';fold.open=true}
+    })
+    window.addEventListener('afterprint',()=>{
+      for(const fold of document.querySelectorAll('[data-print-only]')){fold.open=false;delete fold.dataset.printOnly}
+    })
+    window.addEventListener('message',event=>{if(event.source===window.parent&&event.data==='print-employee-plan')window.print()})
+    update()
+  })({"personalRules":{"bands":[{"from":80,"basic":0.5,"advanced":0.75},{"from":100,"basic":1,"advanced":1.5},{"from":140,"basic":3.5,"advanced":5.25}],"min":25,"proportional":false,"msp":{"required":100,"tolerance":0,"penalty":10,"min":0,"max":100,"share":0,"deductStandard":false,"deductExtra":true},"shareFactor":1,"enabled":true,"needsTarget":false},"personalTarget":1500000,"teamRules":{"bands":[{"from":80,"basic":0.5,"advanced":0.75},{"from":100,"basic":1,"advanced":1.5},{"from":140,"basic":3.5,"advanced":5.25}],"min":25,"proportional":false,"msp":{"required":100,"tolerance":0,"penalty":10,"min":0,"max":100,"share":0,"deductStandard":false,"deductExtra":true},"shareFactor":0.25,"enabled":true,"needsTarget":false},"teamTarget":3000000,"example":{"prefix":"p-","basic":1500000,"advanced":600000,"pricing":"quick","msp":100,"target":1500000},"teamExample":{"basic":3000000,"advanced":1200000},"icons":{"own":"\u003csvg class=\"ico\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M12 3a4 4 0 1 0 .01 0\"/>\u003c/svg>","team":"\u003csvg class=\"ico\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M9 3a4 4 0 1 0 .01 0M16 4a4 4 0 0 1 0 7M18 14q4 1 4 6\"/>\u003c/svg>"}});</script></body></html>

@@ -1,0 +1,43 @@
+/* Design tokens. Primitives hold raw values; components use only the semantic names.
+   Each hue carries one meaning: teal = your own sales, gold = team sales,
+   indigo = the target, green = met, red = missed. */
+:root{
+  /* primitives: colour */
+  --teal-50:#eaf5f2;--teal-100:#d3ebe5;--teal-200:#aedacf;--teal-300:#73bfae;--teal-600:#0b7565;--teal-700:#0a6154;--teal-800:#084c43;--teal-900:#073a33;--mint-300:#86e3c6;
+  --gold-50:#fdf5e4;--gold-100:#fbeac4;--gold-200:#f1d491;--gold-300:#e6b34e;--gold-700:#855200;--gold-on-dark:#f8cf7f;
+  --indigo-50:#eef0fc;--indigo-200:#bcc3ee;--indigo-700:#343c99;
+  --green-50:#e7f5ec;--green-700:#1a6a3f;
+  --red-50:#fcefed;--red-700:#a2372f;
+  --orange-50:#fdf0e6;--orange-800:#8c3f0e;
+  --gray-0:#fff;--gray-50:#f5f7f7;--gray-100:#edf2f1;--gray-200:#dbe4e3;--gray-500:#748987;--gray-600:#4d6361;--gray-900:#132a2b;
+
+  /* semantic: colour */
+  --color-bg:var(--gray-50);--color-surface:var(--gray-0);--color-surface-sunken:var(--gray-100);
+  --color-border:var(--gray-200);--color-border-control:var(--gray-500);
+  --color-text:var(--gray-900);--color-text-muted:var(--gray-600);--color-on-strong:var(--gray-0);
+  --color-action:var(--teal-700);--color-action-hover:var(--teal-800);--color-action-tint:var(--teal-50);
+  --color-focus:var(--teal-600);
+  --color-hero:var(--teal-900);--color-on-hero:var(--gray-0);--color-on-hero-muted:var(--teal-100);
+  --color-self:var(--teal-700);--color-self-tint:var(--teal-50);--color-self-line:var(--teal-200);--color-self-soft:var(--teal-300);--color-self-on-hero:var(--mint-300);
+  --color-team:var(--gold-700);--color-team-tint:var(--gold-50);--color-team-line:var(--gold-200);--color-team-soft:var(--gold-300);--color-team-on-hero:var(--gold-on-dark);
+  --color-goal:var(--indigo-700);--color-goal-tint:var(--indigo-50);--color-goal-line:var(--indigo-200);
+  --color-success:var(--green-700);--color-success-tint:var(--green-50);
+  --color-danger:var(--red-700);--color-danger-tint:var(--red-50);
+  --color-warning:var(--orange-800);--color-warning-tint:var(--orange-50);
+
+  /* type */
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Roboto,Arial,sans-serif;
+  /* Four sizes only, each at least 25% above the one before. */
+  --text-caption:12px;--text-body:16px;--text-title:20px;--text-display:32px;
+  --weight-regular:400;--weight-semibold:600;--weight-bold:700;
+  --leading-tight:1.25;--leading-body:1.5;--tracking-tight:-.02em;
+
+  /* space, shape, depth, motion */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-pill:999px;
+  --shadow-1:0 1px 2px rgb(19 42 43 / .06);--shadow-2:0 6px 20px rgb(19 42 43 / .14);
+  --target-min:44px;--control-height:40px;
+  --focus-outline:2px solid var(--color-focus);
+  --motion-fast:120ms;--motion-base:200ms;--ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion:reduce){:root{--motion-fast:0ms;--motion-base:0ms}}

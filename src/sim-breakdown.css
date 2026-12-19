@@ -1,0 +1,66 @@
+/* The slab ladder inside "How your bonus works". */
+.sim-breakdown{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);line-height:var(--leading-body);font-variant-numeric:tabular-nums}
+.sb-mix,.sb-note{color:var(--color-text-muted);font-size:var(--text-caption)}
+.sim-breakdown table{table-layout:fixed;font-size:inherit}
+.sim-breakdown table :is(th,td){padding:var(--space-2) var(--space-1);border-bottom:1px solid var(--color-border);text-align:right;font-weight:var(--weight-regular);vertical-align:middle}
+.sim-breakdown table :is(th,td):first-child{text-align:left}
+.sim-breakdown table thead th{background:var(--zone-tint);color:var(--color-text);font-size:var(--text-caption);font-weight:var(--weight-semibold);line-height:var(--leading-tight)}
+.sim-breakdown thead small{display:block;font-weight:var(--weight-regular);color:var(--color-text-muted)}
+.sim-breakdown [data-slab-table]>thead th:first-child{width:31%}
+.sim-breakdown [data-slab-table]>tbody>tr>td[colspan]{padding:0}
+.sb-none td,.sb-ahead td{color:var(--color-text-muted)}
+.sim-breakdown em{display:block;width:fit-content;margin-top:2px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--zone);color:var(--color-on-strong);font-size:var(--text-caption);font-style:normal;font-weight:var(--weight-semibold)}
+
+/* a slab row opens to show its low and high margin split */
+.sim-breakdown details>summary{display:grid;grid-template-columns:31% 23% 23% 23%;align-items:center;gap:0;margin:0;font-weight:var(--weight-regular);text-align:right}
+.sim-breakdown details>summary::after{display:none}
+.sim-breakdown details>summary>*{padding:var(--space-2) var(--space-1);min-width:0}
+.sim-breakdown details>summary>b{font-weight:var(--weight-bold)}
+.sim-breakdown details>summary>span:first-child{text-align:left;font-weight:var(--weight-semibold);color:var(--zone)}
+.sim-breakdown details>summary>span:first-child::before{content:"";display:inline-block;width:6px;height:6px;margin:0 var(--space-2) 1px 2px;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);transition:transform var(--motion-fast) var(--ease)}
+.sim-breakdown details[open]>summary>span:first-child::before{transform:rotate(45deg)}
+.sim-breakdown details[open]>summary{margin:0}
+.sim-breakdown details>summary:hover{background:var(--color-surface-sunken)}
+.sim-breakdown details.sb-here>summary{background:var(--zone-tint)}
+.sim-breakdown .sb-detail{font-size:var(--text-caption);background:var(--color-surface-sunken)}
+.sim-breakdown .sb-detail :is(th,td){padding:var(--space-1)}
+.sim-breakdown .sb-detail :is(th,td){background:transparent}
+.sim-breakdown .sb-detail tbody tr:last-child>*{border-bottom:0}
+
+.sb-line{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-2)}
+.sb-line b{text-align:right;white-space:nowrap}
+.sb-line[data-price-cut] b{color:var(--color-danger)}
+.sb-line[data-final-bonus]{align-items:center;padding:var(--space-3);border-radius:var(--radius-md);background:var(--zone-tint);color:var(--zone);font-weight:var(--weight-semibold)}
+.sb-line[data-final-bonus] b{font-size:var(--text-title)}
+
+/* team result: what the team earns × your cut = your team bonus */
+.sb-equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.7fr) auto minmax(0,1fr);align-items:center;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-md);background:var(--zone-tint)}
+.sb-equation span{min-width:0}
+.sb-equation small{display:block;font-size:var(--text-caption);color:var(--color-text-muted)}
+.sb-equation b{display:block;font-weight:var(--weight-semibold);white-space:nowrap}
+.sb-equation i{font-style:normal;color:var(--color-text-muted)}
+.sb-equation .sb-result{text-align:right;color:var(--zone)}
+.sb-equation .sb-result b{font-size:var(--text-title);font-weight:var(--weight-bold)}
+
+@media(max-width:510px){
+ .sim-breakdown table :is(th,td),.sim-breakdown details>summary>*{padding:var(--space-2) 2px;font-size:var(--text-caption)}
+ /* An amount never breaks in the middle: give the widest column more room. */
+ .sim-breakdown [data-slab-table]>thead th:nth-child(1){width:26%}
+ .sim-breakdown [data-slab-table]>thead th:nth-child(2){width:30%}
+ .sim-breakdown [data-slab-table]>thead th:nth-child(3){width:21%}
+ .sim-breakdown [data-slab-table]>thead th:nth-child(4){width:23%}
+ .sim-breakdown details>summary{grid-template-columns:26% 30% 21% 23%}
+ .sim-breakdown tbody :is(td,th),.sim-breakdown details>summary>*{white-space:nowrap}
+}
+@media print{
+ .sim-breakdown{gap:2px;font-size:10px;line-height:1.2}
+ .sim-breakdown table :is(th,td),.sim-breakdown details>summary>*{padding:1px 3px;font-size:9.5px}
+ .sim-breakdown details>summary>span:first-child::before,.sim-breakdown .sb-detail{display:none}
+ .sim-breakdown em{display:inline;margin-left:4px;padding:0;background:none;color:inherit;font-size:9px}
+ .sb-mix,.sb-note{font-size:9px}
+ .sim-breakdown table thead :is(th,small){font-size:9px}
+ .sb-line[data-final-bonus]{padding:2px 3px}
+ .sb-equation{padding:2px 3px;gap:4px}
+ .sb-equation .sb-result b{font-size:11px}
+ .sb-line[data-final-bonus] b{font-size:11px}
+}

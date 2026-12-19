@@ -1,0 +1,39 @@
+/* The one-person plan file: the Simulator's cards, without the workspace around them. */
+body.plan{margin:0;background:var(--color-bg)}
+.plan main{max-width:960px;margin:auto;padding:var(--space-4) var(--space-4) var(--space-7)}
+.plan-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.plan-head h1{overflow-wrap:anywhere}
+.plan-head p{color:var(--color-text-muted)}
+.plan-head .plan-kind{font-size:var(--text-caption);font-weight:var(--weight-semibold);color:var(--color-action)}
+.qualify{padding:var(--space-3) var(--space-4);border-left:3px solid var(--color-goal);border-radius:var(--radius-md);background:var(--color-goal-tint);overflow-wrap:anywhere}
+.qualify p+p{margin-top:var(--space-1)}
+.plan-actions{display:flex;gap:var(--space-5)}
+.plan-actions .link{min-height:var(--target-min)}
+.plan [data-rates-body]{margin-bottom:var(--space-2)}
+.plan-rules{padding:var(--space-3) var(--space-5)}
+.plan-rules>summary{min-height:var(--target-min)}
+.plan-rules[open]{padding-bottom:var(--space-5)}
+.plan-rules section+section{margin-top:var(--space-5);padding-top:var(--space-5);border-top:1px solid var(--color-border)}
+.plan-rules h2{margin-bottom:var(--space-2);font-size:var(--text-body)}
+.plan-rules p{margin-top:var(--space-2);overflow-wrap:anywhere}
+.plan-rules .worked .sim-breakdown{margin-top:var(--space-3)}
+.plan-rules .worked .sim-breakdown em{display:none}
+@media(max-width:510px){.plan main{padding:var(--space-3) var(--space-3) var(--space-7)}.plan-head .btn{width:100%}.plan-rules{padding:var(--space-2) var(--space-3)}}
+/* On paper: the rates, the example, the price rules and the terms. The blank calculator stays on screen. */
+@media print{
+ .plan main{max-width:none;padding:0}
+ .plan .sim-page .payout,.plan .sim-pair,.plan-actions,.plan-head .btn,.plan .sim-rates>summary,.plan .plan-rules>summary,.plan .rate-controls{display:none!important}
+ .plan .sim-page .sim-rates,.plan-rules{display:block!important;border:0;box-shadow:none;margin:0;padding:0}
+ .plan-head h1{font-size:18px}
+ .qualify{margin:4px 0;padding:4px 8px}
+ .plan [data-rates-body]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .plan .sim-rates .rate-card :is(td,th){padding:2px 4px;font-size:9px}
+ .plan .rate-head{padding:3px 6px}
+ .plan .rate-head :is(h3,b,span){font-size:10px}
+ .plan .rate-card :is(caption,.rate-basis){padding:2px 4px;font-size:8px}
+ .plan .rate-card small{margin:0;font-size:8px}
+ .plan-rules section+section{margin-top:6px;padding-top:6px}
+ .plan-rules h2{margin:0 0 2px;font-size:11px}
+ .plan .plan-rules p,.plan .plan-rules .hint{margin-top:2px;font-size:9px}
+ .plan-rules{break-inside:auto}
+}

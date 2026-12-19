@@ -1,0 +1,44 @@
+.ps-wrap { max-width: 1100px; }
+.ps-status { border-left: 4px solid var(--accent); }
+.ps-status .between { gap:var(--space-4); align-items: start; flex-wrap: wrap; }
+.ps-errors { color: var(--color-danger); margin:var(--space-3) 0 0; padding-left:var(--space-5); font-size:var(--text-body); }
+.ps-section summary { list-style: none; cursor: pointer; padding:var(--space-4) var(--space-5); display: flex; justify-content: space-between; align-items: center; gap:var(--space-4); }
+.ps-section summary::-webkit-details-marker { display: none; }
+.ps-section summary strong, .ps-section summary small { display: block; }
+.ps-section summary small { color: var(--muted); margin-top:var(--space-1); font-size:var(--text-body); }
+.ps-section summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius:var(--radius-lg); }
+.ps-chevron { font-size:var(--text-title); color: var(--muted); transition: transform .15s; }
+.ps-section[open] .ps-chevron { transform: rotate(180deg); }
+.ps-body { border-top: 1px solid var(--line); padding:var(--space-5) var(--space-5) var(--space-5); display: grid; gap:var(--space-4); }
+.ps-body p { margin:0; }
+.ps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:var(--space-4); }
+.ps-field { display: grid; gap:var(--space-2); font-size:var(--text-body); font-weight: 600; min-width: 0; }
+.ps-field small, .ps-toggle small { display: block; color: var(--muted); font-size:var(--text-caption); font-weight: 400; line-height: 1.4; }
+.ps-input { display: flex; align-items: center; gap:var(--space-2); color: var(--muted); font-weight: 500; }
+.ps-input input { min-width: 0; width: 100%; }
+.ps-field textarea { width: 100%; resize: vertical; }
+.ps-field input[aria-invalid="true"] { border-color: var(--color-danger); }
+.ps-toggle { display: flex; gap:var(--space-3); align-items: flex-start; font-size:var(--text-body); cursor: pointer; }
+.ps-toggle input { flex: 0 0 auto; margin:var(--space-1) 0 0; }
+.ps-toggle small { margin-top:var(--space-1); }
+.ps-table { min-width: 570px; width: 100%; border-collapse: collapse; }
+.ps-table th { text-align: left; color: var(--muted); font-size:var(--text-caption); font-weight: 600; }
+.ps-table td, .ps-table th { padding:var(--space-2); vertical-align: middle; }
+.ps-table .ps-field > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ps-item { display: grid; gap:var(--space-3); border-bottom: 1px solid var(--line); padding-bottom:var(--space-4); }
+.ps-item > button, .ps-body > button { justify-self: start; }
+.ps-space { margin-top:var(--space-2); }
+.ps-graph { max-width: 600px; background: var(--color-bg); border: 1px solid var(--line); padding:var(--space-4); border-radius:var(--radius-lg); }
+.ps-graph svg { display: block; width: 100%; height: 120px; margin-bottom:var(--space-2); }
+.ps-graph p { margin-top:var(--space-3); }
+.ps-team-bands[hidden] { display: none; }
+.ps-team-bands { display: grid; gap:var(--space-3); }
+.ps-team-bands > button { justify-self: start; }
+@media (max-width: 500px) { .ps-section summary, .ps-body { padding-left:var(--space-4); padding-right:var(--space-4); } .ps-status { padding:var(--space-4); } }
+.ps-targets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap:var(--space-3); }
+.ps-target { display: flex; align-items: end; gap:var(--space-2); min-width: 0; }
+.ps-target .ps-field { flex: 1; }
+.ps-target button { flex: 0 0 auto; }
+.ps-assigned { margin-top:var(--space-2) !important; }
+.ps-table .slab-value{display:block;color:var(--color-action);margin-top:var(--space-1);font-size:var(--text-caption);line-height:1.25}.ps-table td{vertical-align:top!important}.ps-table th{vertical-align:bottom!important}.ps-table th:first-child:after{display:none}.ps-table .ps-input input:disabled{background:var(--color-bg);color:var(--color-text-muted);opacity:1}.ps-graph{max-width:100%}.ps-section .ps-grid .ps-field{align-content:start}
+@media(max-width:745px){.ps-table .slab-value{font-size:var(--text-caption);overflow-wrap:anywhere}}

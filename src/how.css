@@ -1,0 +1,65 @@
+/* Add and Edit person: the form, the one-line effect under each field, and the explainer. */
+.how{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5);padding:var(--space-5);border-top:4px solid var(--color-action);scroll-margin-top:var(--space-4);font-size:var(--text-body)}
+.how>*{min-width:0}
+.how h2{font-size:var(--text-title)}
+.how h3{margin-bottom:var(--space-2);font-size:var(--text-body)}
+.how-sub{margin-top:var(--space-1);font-size:var(--text-caption);color:var(--color-text-muted)}
+.how-note{padding:var(--space-3);margin-bottom:var(--space-2);border-radius:var(--radius-md);background:var(--color-surface-sunken)}
+
+.how-steps{display:grid;gap:var(--space-2);margin:0;padding:0;list-style:none;counter-reset:step}
+.how-steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--space-2);counter-increment:step}
+.how-steps li:before{content:counter(step);display:grid;place-items:center;width:24px;height:24px;border-radius:var(--radius-pill);background:var(--color-action-tint);color:var(--color-action);font-size:var(--text-caption);font-weight:var(--weight-bold)}
+.how-steps b{font-weight:var(--weight-semibold)}
+
+.how-rate{padding:var(--space-4);border-radius:var(--radius-md);background:var(--color-action-tint)}
+.how-rate h3{margin-bottom:var(--space-1)}
+.how-chain b{font-size:var(--text-title);color:var(--color-action);letter-spacing:var(--tracking-tight)}
+
+.how-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-2)}
+.how-head h3{margin:0}
+.how .seg button{min-height:32px;padding:var(--space-1) var(--space-3);white-space:nowrap}
+.how[data-tab=team] table thead th{background:var(--color-team-tint)}
+.how-table,.how-matrix{table-layout:fixed;font-size:var(--text-body);font-variant-numeric:tabular-nums}
+.how :is(.how-table,.how-matrix) :is(th,td){padding:var(--space-2) var(--space-1);vertical-align:middle;text-align:right;line-height:var(--leading-tight);overflow-wrap:anywhere}
+.how :is(.how-table,.how-matrix) :is(th,td):first-child{text-align:left}
+.how :is(.how-table,.how-matrix) thead th{background:var(--color-self-tint);color:var(--color-text);font-size:var(--text-caption);font-weight:var(--weight-semibold)}
+.how tbody th{background:none;color:var(--color-text);font-size:var(--text-body);font-weight:var(--weight-regular)}
+.how th small{display:block;font-size:var(--text-caption);font-weight:var(--weight-regular);color:var(--color-text-muted)}
+.how-table thead th:first-child{width:52%}
+.how-none th,.how-none td{color:var(--color-text-muted)}
+
+.how-sum{margin:var(--space-2) 0 0;padding:0;list-style:none}
+.how-sum li{display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px solid var(--color-border)}
+.how-sum b{white-space:nowrap}
+.how-sum .how-total{font-weight:var(--weight-semibold);border-bottom:2px solid var(--color-action)}
+.how-sum .how-total b{font-size:var(--text-title);color:var(--color-action)}
+.how-sum .how-cut{border:0;color:var(--color-danger)}
+
+.how :is(.how-matrix) :is(th,td):not(:first-child){text-align:center}
+.how-matrix thead th:first-child{width:32%}
+.how-matrix td span[aria-hidden]{color:var(--color-action);font-size:var(--text-body)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the field in use lights up its row */
+.how[data-focus=target] [data-row=target],.how[data-focus=preset] [data-row=target],.how[data-focus=role] [data-row=role],.how[data-focus=stage] [data-row=stage],.how[data-focus=joined] [data-row=joined],.how[data-focus=manager] [data-row=manager]{background:var(--color-goal-tint)}
+
+.field-effect{margin-top:var(--space-1);font-size:var(--text-caption);color:var(--color-text-muted)}
+.field-effect:empty{display:none}
+.field-effect.has-error{color:var(--color-danger)}
+.how-jump{justify-self:start;min-height:var(--target-min)}
+
+#workspace:has(.person-editor) main{max-width:760px;padding-bottom:var(--space-4)}
+@media(min-width:1081px){
+ #workspace:has(.person-editor) main{max-width:1140px}
+ .person-editor{grid-template-columns:minmax(0,1fr) minmax(400px,460px);column-gap:var(--space-5);align-items:start}
+ .person-editor [data-person-preview]{grid-column:1;grid-row:1}
+ .person-editor .person-actions{grid-column:1;grid-row:2}
+ .person-editor .how{grid-column:2;grid-row:1/span 2;position:sticky;top:var(--space-4);max-height:calc(100dvh - var(--space-6));overflow:auto;overscroll-behavior:contain}
+ .how-jump{display:none}
+}
+@media(max-width:745px){
+ .how{padding:var(--space-4) var(--space-3)}
+ .how :is(.how-table,.how-matrix) :is(th,td){padding:var(--space-2) 2px}
+ .how tbody th,.how-table,.how-matrix{font-size:var(--text-caption)}
+}
+.person-editor{row-gap:var(--space-4)}
+.how-jump{margin:var(--space-2) var(--space-4) 0}
